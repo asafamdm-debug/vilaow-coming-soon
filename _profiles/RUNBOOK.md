@@ -32,7 +32,7 @@ For each `new` row:
    (check `select slug from pro_profiles where slug is not null`).
 3. Build the draft: copy the JSON, set `"slug": "draft-<token>"` (token = 10 random lowercase letters/digits) and `"draft": true`, then
    `python3 _profiles/build.py /tmp/<id>.json --out p --assets /p/assets`
-4. Open `p/draft-<token>/index.html` with a headless browser (desktop 1280 and phone 390 wide): no overflow, nothing cut, photos load. Fix the JSON if needed and rebuild.
+4. Open `p/draft-<token>/index.html` with headless Chrome (desktop 1280 and phone 390 wide) to check the layout: no overflow, nothing cut, long words wrap. (Photos are on Supabase storage, which this sandbox cannot reach, so they show empty here – that is expected.) Fix the JSON if needed and rebuild.
 5. Save:
    `update pro_profiles set status='drafted', slug=<slug>, draft_token=<token>, draft_url='https://www.vilaow.com/p/draft-<token>/', profile=<json without draft fields>, review_notes=<notes> where id=…;`
 
@@ -59,8 +59,9 @@ Delete `p/draft-<draft_token>/` and `update pro_profiles set draft_url=null wher
 ## 5. Publish and check
 
 - `git add -A p && git commit -m "Profiles: <n> drafts, <m> live"` and push to `main`.
-- Wait for GitHub Pages (about 1–2 minutes), then open every new URL and confirm it loads with photos.
+- Wait for GitHub Pages (about 1–2 minutes), then fetch every new URL with WebFetch and confirm it loads (name, sections).
   If a page fails, put the row back to its previous status and say so in the report.
+- Never publish anything that is not an approved row, and never delete a live page in this run.
 
 ## 6. Report
 
