@@ -12,7 +12,7 @@ the review notes.
 
 Set `status = 'needs_info'` (no page is built) and explain why in `review_notes` when any of these is true:
 
-- consent (n26) is not signed (`[signed]`) or a clear yes;
+- consent (n26) is not "Signed" (or `[signed]`, or a clear yes);
 - full name, specialty, or office location is missing;
 - no portrait photo (`photos.portrait` is empty);
 - the answers are clearly not serious (jokes, random letters, test text, insults);
@@ -57,7 +57,7 @@ The questionnaire itself states where each answer belongs; this table follows it
 | 30 | Best way to reach you (main first) | "How to reach me" | Channel names in their order, main first: WhatsApp, Phone call, Email (only those ticked). |
 | 24 | Contact details for introductions | **Not shown** | Private: Vilaow uses them to pass on introductions. Fallback for 30 only (which channels exist). |
 | 25 | Response commitment | Note under the button | Agreed → `replies_within: "one business day"`. |
-| 26 | Consent (signature) | **Not shown** – the gate | Signed (`[signed]`) or yes → may be published. Otherwise `needs_info`. |
+| 26 | Consent (signature) | **Not shown** – the gate | "Signed" (or `[signed]` / yes) → may be published. Otherwise `needs_info`. |
 | 14 | Licence / registration number | Badge (not the number) | See §4. |
 | 15 | Liability insurance | Badge "Insured" (not the provider) | See §4. |
 | 16 | Civil Engineer: anonymised report · Architect: built projects | Badge "Report reviewed" / "Portfolio reviewed" | See §4. |
