@@ -1,3 +1,4 @@
 User-agent: *
 Disallow: /p/draft-
 Disallow: /_profiles/
+Disallow: /questionnaire/
