@@ -67,3 +67,8 @@ Delete `p/draft-<draft_token>/` and `update pro_profiles set draft_url=null wher
 
 If anything changed, send the owner one short push notification in Hebrew: how many drafts are ready
 to check in the sheet, how many profiles went live (names), and anything that needs his attention.
+
+## Questionnaire page
+- The questionnaire professionals fill in is `questionnaire/index.html` on vilaow.com (since 4 Dec 2026). Edit it there.
+- It sends answers straight to the questionnaire Apps Script (`doPost` → `saveSubmission_`), so the sheet, the CRM and the profile builder work as before. `?pid=<CRM id>` links the answers to the CRM card.
+- Old `script.google.com/.../exec` links show a page with an "Open the questionnaire" button to this page. The Drive copy of the page is no longer served.
