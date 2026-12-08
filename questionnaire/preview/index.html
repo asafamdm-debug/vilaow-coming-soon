@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vilaow · Onboarding questionnaires</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0f2a44; --navy-2:#1a3a5c; --aegean:#1f6f8b; --aegean-soft:#e6f1f5;
+  --gold:#a8822f; --gold-soft:#f6efdf; --bg:#f7f5f0; --card:#ffffff;
+  --ink:#1b2430; --muted:#5a6573; --line:#e3ded3; --ok:#2e7d5b; --ok-soft:#e5f3ec;
+  --radius:16px; --shadow:0 1px 2px rgba(15,42,68,.05),0 6px 24px rgba(15,42,68,.06);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 Manrope,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;color:var(--navy);line-height:1.2;margin:0}
+button,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--aegean);outline-offset:3px;border-radius:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:rgba(247,245,240,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:16px;min-height:64px}
+.brand{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:22px;color:var(--navy);letter-spacing:.2px;text-decoration:none}
+.brand span{color:var(--gold)}
+.spacer{flex:1}
+.lang{display:inline-flex;background:#ece8de;border-radius:999px;padding:4px}
+.lang button{border:0;background:transparent;padding:8px 16px;border-radius:999px;cursor:pointer;font-weight:600;font-size:15px;color:var(--muted);min-height:40px}
+.lang button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.back{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;cursor:pointer;font-weight:600;font-size:15px;color:var(--navy);min-height:40px}
+.back:hover{border-color:var(--navy)}
+
+/* landing */
+.hero{padding:56px 0 28px}
+.eyebrow{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+.hero h1{font-size:clamp(32px,5vw,50px);max-width:760px}
+.hero p{font-size:19px;color:var(--muted);max-width:640px;margin:16px 0 0}
+.step-label{font-size:14px;font-weight:700;color:var(--aegean);letter-spacing:.04em;text-transform:uppercase;margin:36px 0 6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:16px}
+.prof{display:flex;gap:14px;align-items:flex-start;text-align:start;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;cursor:pointer;box-shadow:var(--shadow);transition:transform .15s,border-color .15s}
+.prof:hover{transform:translateY(-2px);border-color:var(--aegean)}
+.prof .n{flex:none;width:40px;height:40px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:700}
+.prof b{display:block;font-size:18px;color:var(--navy)}
+.prof small{display:block;color:var(--muted);font-size:15px}
+.prof .bar{display:block;height:6px;background:#eee9de;border-radius:6px;margin-top:12px;overflow:hidden}
+.prof .bar i{display:block;height:100%;background:var(--gold);width:0}
+.prof .cnt{display:block;font-size:13px;color:var(--muted);margin-top:6px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow);margin-top:28px}
+.panel h2{font-size:26px;margin-bottom:10px}
+.panel p{margin:0;color:var(--muted)}
+.steps{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:14px}
+.steps li{display:flex;gap:14px;align-items:flex-start}
+.steps li span{flex:none;width:32px;height:32px;border-radius:50%;background:var(--gold-soft);color:var(--gold);font-weight:700;display:grid;place-items:center}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}
+.two .panel{margin:0}
+.tag{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--aegean);margin-bottom:8px}
+.foot{color:var(--muted);font-size:14px;padding:32px 0 48px;border-top:1px solid var(--line);margin-top:40px}
+@media (max-width:760px){.two{grid-template-columns:1fr}.panel{padding:22px}.sec-card{padding:20px}.q{grid-template-columns:34px 1fr;gap:10px}.qn{width:32px;height:32px;font-size:14px}}
+@media (max-width:520px){.top .wrap{gap:8px}.back .bt{display:none}.lang button{padding:8px 11px;font-size:14px}.brand{font-size:20px}.progress .row{flex-wrap:wrap}}
+
+/* form view */
+.fhead{padding-top:28px;padding-bottom:8px}
+.back[hidden]{display:none}
+.fhead .meta{color:var(--muted);font-size:15px;font-weight:600}
+.fhead h1{font-size:clamp(28px,4vw,40px);margin:4px 0 4px}
+.fhead .sub{color:var(--aegean);font-weight:600}
+.notice{margin-top:16px;background:var(--gold-soft);border:1px solid #ecdcb6;border-radius:12px;padding:12px 16px;font-size:15px;color:#5b4a22}
+.progress{position:sticky;top:64px;z-index:15;background:var(--bg);padding:12px 0;border-bottom:1px solid var(--line)}
+.progress .row{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:600;color:var(--muted);margin-bottom:6px;gap:12px}
+.progress .track{height:8px;background:#e8e3d7;border-radius:8px;overflow:hidden}
+.progress .track i{display:block;height:100%;background:linear-gradient(90deg,var(--aegean),var(--navy));width:0;transition:width .3s}
+.saved{color:var(--ok)}
+.layout{display:grid;grid-template-columns:260px 1fr;gap:28px;padding:24px 0 60px;align-items:start}
+.nav{position:sticky;top:150px;display:flex;flex-direction:column;gap:4px}
+.nav button{display:flex;align-items:center;gap:10px;text-align:start;border:0;background:transparent;padding:10px 12px;border-radius:10px;cursor:pointer;font-size:15px;color:var(--ink);min-height:44px}
+.nav button:hover{background:#efebe2}
+.nav button[aria-current="step"]{background:var(--navy);color:#fff}
+.nav .dot{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid #cfc8b8;display:grid;place-items:center;font-size:12px;font-weight:700}
+.nav button[aria-current="step"] .dot{border-color:#fff}
+.nav .done .dot{background:var(--ok);border-color:var(--ok);color:#fff}
+.nav .t{flex:1;line-height:1.3}
+.nav .c{font-size:12px;opacity:.75}
+.nav .review{margin-top:8px;border:1px dashed #cfc8b8}
+@media (max-width:900px){
+  .layout{grid-template-columns:1fr;gap:16px}
+  .nav{position:static;flex-direction:row;overflow-x:auto;background:var(--bg);padding:8px 0;margin:0 -20px;padding-inline:20px;scrollbar-width:none}
+  .nav::-webkit-scrollbar{display:none}
+  .nav button{flex:none;white-space:nowrap;border:1px solid var(--line);background:#fff}
+  .nav .t .full{display:none}
+  .nav .c{display:none}
+  .nav .review{margin:0}
+}
+.sec-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:28px}
+.sec-card .lbl{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+.sec-card h2{font-size:28px;margin:6px 0 10px}
+.intro{color:var(--muted);margin:0 0 18px}
+.note{background:var(--aegean-soft);border-inline-start:4px solid var(--aegean);border-radius:10px;padding:14px 16px;margin:0 0 20px;font-size:15.5px}
+.note b{display:block;color:var(--aegean);margin-bottom:2px}
+.samples{background:#faf8f3;border:1px dashed #d9cfb8;border-radius:12px;padding:16px 18px;margin:0 0 20px}
+.samples .stag{display:inline-block;background:var(--gold-soft);color:var(--gold);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:3px 10px;margin-bottom:8px}
+.samples ol{margin:0;padding-inline-start:22px;color:#4a5361;font-size:15.5px}
+.samples ol li{margin:6px 0}
+.samples p{margin:10px 0 0;font-size:14px;color:var(--muted);font-style:italic}
+.fees{width:100%;border-collapse:separate;border-spacing:0;margin:0 0 10px;border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:15.5px}
+.fees th,.fees td{padding:12px 14px;text-align:start;vertical-align:top;border-bottom:1px solid var(--line)}
+.fees tr:last-child th,.fees tr:last-child td{border-bottom:0}
+.fees th{width:42%;font-weight:600;color:var(--navy);background:#faf8f3}
+.fees tr.keep td{color:var(--ok);font-weight:600}
+.fees tr.smp td{color:#6b6250;font-style:italic}
+.small{font-size:14px;color:var(--muted);margin:0 0 20px}
+.q{display:grid;grid-template-columns:44px 1fr;gap:14px;padding:20px 0;border-top:1px solid var(--line)}
+.q:first-of-type{border-top:0}
+.qn{width:38px;height:38px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:700;font-size:15px;transition:background .2s}
+.q.ok .qn{background:var(--ok)}
+.q label{display:block;font-weight:600;font-size:17.5px;color:var(--ink);line-height:1.45}
+.q .hint{color:var(--muted);font-size:15px;margin:6px 0 0}
+.q textarea{display:block;width:100%;margin-top:12px;min-height:96px;resize:vertical;border:1.5px solid #d6d0c3;border-radius:12px;padding:12px 14px;background:#fffefb;font-size:16px;line-height:1.55}
+.q textarea:hover{border-color:#b8b09d}
+.q textarea:focus{outline:none;border-color:var(--aegean);box-shadow:0 0 0 4px rgba(31,111,139,.15);background:#fff}
+.refs{margin-top:12px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}.refrow{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;width:100%;align-items:center}.refn{grid-column:1/-1;font-size:13.5px;font-weight:700;color:var(--muted)}
+.refrow input{border:1.5px solid #d6d0c3;border-radius:12px;padding:11px 14px;background:#fffefb;font:inherit;font-size:16px;min-height:48px;width:100%;min-width:0}.refrow input:focus{outline:none;border-color:var(--aegean);box-shadow:0 0 0 4px rgba(31,111,139,.15)}
+.refdel{border:1px solid var(--line);background:#fff;border-radius:999px;width:40px;height:40px;font-size:20px;cursor:pointer}#refAdd{min-height:42px;padding:6px 16px;font-size:15px}
+@media (max-width:560px){.refrow{grid-template-columns:1fr auto}.refrow .rp{grid-column:1/2}}
+.chips2{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.ctc{border:1.5px solid #d6d0c3;background:#fff;border-radius:999px;padding:7px 14px;font:inherit;font-size:14.5px;cursor:pointer;color:var(--ink);min-height:38px}.ctc:hover{border-color:var(--aegean)}.ctc[aria-pressed=true]{background:#eef6f9;border-color:var(--aegean);font-weight:600}
+.chg{border:0;margin:0;padding:0;min-width:0}.chg legend{padding:0;font-weight:600;font-size:17.5px;color:var(--ink);line-height:1.45}
+.opts{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}.opts.col{flex-direction:column;align-items:flex-start}
+.q .opt{display:inline-flex;align-items:center;gap:10px;border:1.5px solid #d6d0c3;border-radius:12px;padding:10px 16px;background:#fffefb;cursor:pointer;font-size:16px;font-weight:400;min-height:46px;margin:0}
+.q .opt:has(input:checked){border-color:var(--aegean);background:#eef6f9;font-weight:600}.opt input{width:18px;height:18px;accent-color:var(--aegean)}
+.q label.sub2{margin-top:14px;font-size:15.5px}
+.sigbox{position:relative;margin-top:12px;border:1.5px solid #d6d0c3;border-radius:12px;background:#fffefb;overflow:hidden}
+.sigpad{display:block;width:100%;height:180px;touch-action:none;cursor:crosshair}
+.sigline{position:absolute;left:22px;right:22px;bottom:38px;border-bottom:1.5px dashed #c9c1ad;pointer-events:none}
+.sigrow{display:flex;gap:14px;align-items:center;margin-top:10px}.sigrow .btn{min-height:40px;padding:6px 16px;font-size:15px}.sigok{color:var(--ok);font-weight:600;font-size:14.5px}
+.q .req{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;font-size:13.5px;color:var(--muted)}
+.q .req .cnt{font-weight:700;font-variant-numeric:tabular-nums}
+.q .req.met{color:var(--ok)}
+.q .err{display:none;margin:8px 0 0;color:#a3321f;font-weight:600;font-size:14.5px}
+.q.bad .err{display:block}
+.q.bad textarea{border-color:#c0412b;background:#fff8f6}
+.q.bad .qn{background:#c0412b}
+.chips.warn button{border-color:#ecd5a6;background:#fbf3e2;color:#7a5a12}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.areas{border:0;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.region{background:#eef2f8;border:1px solid #dfe5ef;border-radius:14px;padding:14px 16px}
+.region b{display:block;color:var(--navy);font-size:16px;margin-bottom:6px}
+.region label{display:flex!important;align-items:center;gap:10px;font-weight:500!important;font-size:16px!important;padding:6px 0;cursor:pointer;min-height:36px}
+.region input{width:20px;height:20px;accent-color:var(--navy);flex:none;margin:0}
+.region.has{background:#e3eef3;border-color:#b9d3de}
+.q select{display:block;width:100%;max-width:420px;margin-top:12px;border:1.5px solid #d6d0c3;border-radius:12px;padding:12px 14px;background:#fffefb;font:inherit;font-size:16px;min-height:50px}
+.q select:focus{outline:none;border-color:var(--aegean);box-shadow:0 0 0 4px rgba(31,111,139,.15)}
+.prio{background:var(--gold-soft);border:1px solid #e6d3a6;border-inline-start:4px solid var(--gold);border-radius:10px;padding:14px 16px;margin:0 0 18px;font-size:15.5px;color:#4d3f1c}
+.prio b{display:block;color:var(--gold);font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+.sendmsg{margin:12px 0 18px;font-weight:600;color:var(--ok)}
+.sendmsg.fail{color:#a3321f}
+.ph-grid{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px}
+.ph{position:relative;margin:0;width:120px;height:120px;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#fff}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph-del{position:absolute;top:6px;inset-inline-end:6px;width:30px;height:30px;border-radius:50%;border:0;background:rgba(15,42,68,.85);color:#fff;font-size:18px;line-height:1;cursor:pointer}
+.q .ph-add{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:120px;height:120px;border:2px dashed #c9c1ae;border-radius:12px;background:#fffefb;cursor:pointer;font-size:13.5px!important;font-weight:600!important;color:var(--navy)!important;text-align:center;padding:8px}
+.q .ph-add span{font-size:30px;line-height:1;color:var(--aegean)}
+.q .ph-add:hover{border-color:var(--aegean)}
+.q .ph-add:focus-within{outline:3px solid var(--aegean);outline-offset:3px}
+.q .ph-add.off{opacity:.4;cursor:not-allowed}
+.ph-add input{position:absolute;width:1px;height:1px;opacity:0}
+.docs{margin-top:12px;border:1px dashed #cfd9e3;background:#f6f9fb;border-radius:12px;padding:12px 14px}
+.docs-h{font-size:14.5px;font-weight:600;color:var(--navy);margin-bottom:8px}
+.docs-h span{font-weight:500;color:var(--muted);font-size:13px;margin-inline-start:6px}
+.doc{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-bottom:8px}
+.doc-ic{flex:none;font-size:11px;font-weight:800;color:#fff;background:var(--aegean);border-radius:6px;padding:4px 6px}
+.doc-th{flex:none;width:44px;height:44px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+.doc-n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14.5px}
+.doc-s{flex:none;font-size:13px;color:var(--muted)}
+.doc-del{flex:none;width:30px;height:30px;border-radius:50%;border:0;background:#eef1f4;color:var(--navy);font-size:18px;cursor:pointer}
+.q .doc-add{display:inline-flex!important;align-items:center;gap:6px;border:1.5px solid var(--navy);border-radius:999px;padding:8px 16px;font-size:14.5px!important;font-weight:700!important;color:var(--navy)!important;background:#fff;cursor:pointer;min-height:42px}
+.q .doc-add:focus-within{outline:3px solid var(--aegean);outline-offset:3px}
+.doc-add input{position:absolute;width:1px;height:1px;opacity:0}
+.q .hint.must{background:#fdf1ee;border:1px solid #f0cfc6;border-inline-start:4px solid #c0412b;border-radius:10px;padding:10px 14px;color:#5b2a1f;font-size:15px}
+.other{margin-top:14px}
+.other label{display:block;font-weight:600!important;font-size:15.5px!important;margin-bottom:6px}
+.other-row{display:flex;gap:8px;flex-wrap:wrap}
+.other-row input{flex:1;min-width:200px;border:1.5px solid #d6d0c3;border-radius:12px;padding:10px 14px;font:inherit;font-size:16px;background:#fffefb}
+.other-row input:focus{outline:none;border-color:var(--aegean);box-shadow:0 0 0 4px rgba(31,111,139,.15)}
+.other-row .btn{min-height:46px;padding:10px 18px}
+.ochip{display:inline-flex;align-items:center;gap:6px;background:#e3eef3;border:1px solid #b9d3de;border-radius:999px;padding:4px 6px 4px 12px;margin:10px 6px 0 0;font-weight:600;font-size:15px;color:var(--navy)}
+.ochip button{width:26px;height:26px;border-radius:50%;border:0;background:#fff;color:var(--navy);cursor:pointer;font-size:16px}
+.key{background:linear-gradient(135deg,#0f2a44,#1f6f8b);color:#e9f1f6;border-radius:12px;padding:16px 18px;margin:0 0 18px;font-size:16px}
+.key b{display:block;color:#f3d48b;font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+.docs.work{background:#fbf7ec;border-color:#e6d3a6}
+.q .map{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-size:13px;color:var(--aegean);background:var(--aegean-soft);border-radius:999px;padding:3px 10px}
+.q .map svg{flex:none}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:12px 22px;font-weight:700;cursor:pointer;min-height:48px;font-size:16px}
+.btn.pri{background:var(--navy);color:#fff}
+.btn.pri:hover{background:var(--navy-2)}
+.btn.sec{background:#fff;border:1.5px solid var(--line);color:var(--navy)}
+.btn.sec:hover{border-color:var(--navy)}
+.btn.gold{background:var(--gold);color:#fff}
+.btn[hidden]{display:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 18px}
+.chips button{border:1px solid #e3c9c3;background:#fbefec;color:#8a3b2b;border-radius:999px;padding:6px 12px;font-weight:700;font-size:14px;cursor:pointer;min-height:36px}
+.allok{background:var(--ok-soft);color:var(--ok);border-radius:12px;padding:12px 16px;font-weight:600;margin:10px 0 18px}
+.preview{white-space:pre-wrap;background:#faf8f3;border:1px solid var(--line);border-radius:12px;padding:16px;max-height:380px;overflow:auto;font-size:14.5px;line-height:1.55;margin:0 0 16px}
+.closing{margin-top:24px;padding:20px;border-radius:12px;background:var(--navy);color:#e8eef5}
+.closing b{display:block;font-family:Fraunces,Georgia,serif;font-size:20px;color:#fff;margin-bottom:4px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--ok);color:#fff;padding:12px 20px;border-radius:999px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:50}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.chs{display:flex;flex-direction:column;gap:8px;margin-top:10px}.ch{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid #e3e0d8;border-radius:10px;padding:9px 12px;background:#fff}.ch.on{border-color:#2f7a5a;background:#f3f8f5}.ch label{display:flex;align-items:center;gap:8px;margin:0;font-weight:500;cursor:pointer}.ch .chm{font-size:14px;color:#2f7a5a;font-weight:600}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#" id="home">Vila<span>o</span>w</a>
+    <button class="back" id="backBtn" hidden></button>
+    <div class="spacer"></div>
+    <div class="lang" role="group" aria-label="Language / Γλώσσα">
+      <button type="button" data-l="en" aria-pressed="true">English</button>
+      <button type="button" data-l="el" aria-pressed="false">Ελληνικά</button>
+    </div>
+  </div>
+</header>
+<main id="app"></main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ---------- CONTENT (from the original questionnaires, EN + EL) ---------- */
+const D={
+en:{
+ ui:{back:"← All 7 questionnaires",qof:(i)=>`Questionnaire ${i} of 7`,notice:"Samples shown in this form are illustrative placeholders, never answers. Your answers save as a draft on this device only; nothing is sent from this page.",
+  next:"Next section →",prev:"← Previous",review:"Review & send",skip:"Skip to review & send",ph:"Type your answer here…",saved:"Saved as a draft on this device",
+  answered:(a,t)=>`${a} of ${t} questions answered`,unanswered:"Still unanswered:",copy:"Copy all answers",copied:"Copied",
+  finalLbl:"Final step · Send your answers",finalTitle:"Review, copy, send to Vilaow",
+  finalTxt:"This page does not transmit your answers anywhere. When every question is answered, copy the complete text below and send it to Vilaow, with your photos attached to the same message.",
+  manual:"If the button is blocked on your device, select the text above and copy it manually. Photos are attached to your message separately; they are not part of the copied text.",
+  closeT:n=>`${n} questions, one profile`,closeS:()=>`Answer everything once · Vilaow builds your profile · Nothing is published before verification`,
+  foot:"Companion to the seven Vilaow profile templates, prepared 16 Nov 2026. Sample content in this questionnaire is illustrative placeholder text, never an answer. Answers typed here stay on this device as a draft; send them to Vilaow yourself with the copy button above. Badges appear only after Vilaow verifies the evidence.",
+  sampleTag:"Sample · not your answer",keep:"Free, no obligation"},
+ landing:{title:"Onboarding questionnaires, one per profession",eyebrow:"7 questionnaires · English & Greek",
+  lead:"Choose your profession and answer in your own words. Every answer lands on a known field in your Vilaow profile.",
+  step:"Step 1 · Your profession",choose:"Choose your profession",
+  fillT:"Fill it in here, on your phone or computer",
+  fillP:"Each questionnaire is a working form: choose your profession, type your answers under each question, and the page keeps them as a draft on this device. When you are done, copy the finished answers and send them to Vilaow. Nothing is transmitted from this page, and sample content from the templates appears only as illustrative placeholders, never as default answers.",
+  howTag:"How it works",howT:"From questionnaire to live profile",
+  how:["Open the questionnaire for your profession, in English or Greek.","Answer every question in your own words. Your answers save automatically as a draft on this device only; sample content is illustrative placeholder text and never counts as an answer.","Copy your finished answers with the button at the end and send them to Vilaow, together with your photos.","Vilaow independently verifies the evidence: licence or registry, insurance, references, portfolio and the in-person interview. What you submit is your claim; the badges go live only after verification.","Your profile is assembled from the verified answers and published on Vilaow."],
+  sharedTag:"Shared",sharedT:"What every questionnaire asks",
+  sharedP:"Nine sections in the same order for all seven professions: the basics, the service area, who the professional is best for, their first-call questions, verification evidence, track record, fees, contact and response commitments, and photos. The service area is asked the same way everywhere: real coverage, shown on the profile as sub-areas listed under the office line.",
+  tailTag:"Tailored",tailT:"What changes between professions",
+  tailP:"The verification evidence (bar association for lawyers, the Technical Chamber of Greece for engineers and architects, references and site visits for contractors and property managers), the fee structure, and the sample first-call questions are specific to each profession. A lawyer’s questions are useless to a contractor; the questionnaires keep them apart.",
+  foot:"Companion to the seven profile templates, prepared 16 Nov 2026. Answers typed here stay on the device as a draft and are sent to Vilaow by the professional, not by this page. Nothing here changes the live site at valow-mono.vercel.app."},
+ secs:[
+  {label:"Section 1 · Basics",title:"The basics",intro:"These answers appear at the top of your profile.",qs:[
+   ["Your full name, exactly as it should appear at the top of the profile.","","Profile header"],
+   ["Your specialty in one short line.","For example: “Residential / vacation homes” or “Pre-purchase surveys & legality checks”.","Header + At a glance › Expertise"],
+   ["Your office location: city and region.","One office per profile. If you have several, list the main one.","At a glance › Office location"],
+   ["Your years of professional experience.","","Header stat + At a glance › Experience"],
+   ["The languages you work in, strongest first.","","Header stat + At a glance › Languages"]]},
+  {label:"Section 2 · Service area",title:"Where you work",note:["How it appears on your profile","Your profile lists the areas you select here, right under your office location. Select only the areas you really cover."],qs:[
+   ["Where do you actually work? List the region or regions you serve.","Answer for your real coverage. If you genuinely work across more than one region, say so and list each.","At a glance › Service area"],
+   ["Within each region, the sub-areas you serve, in order of importance.","List only places you really cover. The profile displays sub-areas as a plain row under the office line; when the office already sits inside the region, the region name is not repeated. A list of disconnected places you do not actually serve cannot be published.","At a glance › Service area"],
+   ["Your primary area: where most of your work happens.","","At a glance › Service area"],
+   ["Any areas you cover only by arrangement.","","At a glance › Service area"]]},
+  {label:"Section 3 · Best for",title:"Who you are best for",qs:[
+   ["A short, honest paragraph about who you serve best.","@HINT10","Best for › introduction"],
+   ["Client types: the clients you work with most.","Tap the examples that fit you, or write your own, separated by commas. At least two.","Best for › first row"],
+   ["Client type 2: another group you serve especially well, and why.","","Best for › second row"]]},
+  {label:"Section 4 · First call",title:"What you will ask a new client",intro:"Your profile shows the questions you ask a new client on the first call, so the client comes prepared. The eight questions below are only examples. Write your own 4 to 6 questions; you can copy any example you like.",samples:true,qs:[
+   ["Your first-call questions: write 4 to 6 questions (minimum 4, maximum 6), one per line.","Write the list in your own words. If a sample fits, copy it into your list explicitly; nothing carries over by default.","First call › published questions"]]},
+  {label:"Section 5 · Verification",title:"Evidence behind the badges",intro:"The “Verified by Vilaow” badges are the same across professions; the evidence behind them is not. What you submit in this section is your claim and your supporting evidence. A badge appears on the profile only after Vilaow independently verifies it; nothing you write here grants a badge by itself.",qs:[
+   ["Your professional licence number, and the registry that issued it.","Vilaow re-checks it against the issuing registry before the badge goes live.","Verification › Licensed"],
+   ["Your professional liability insurance: provider and expiry date.","","Verification › Insured"],
+   ["Two recent clients from abroad whom Vilaow may contact for a reference.","Names, countries and an email or phone for each.","Verification › Global"],
+   ["Your availability for an in-person interview with the Vilaow team: city and a few suitable weeks.","","Verification › Interviewed"]]},
+  {label:"Section 6 · Track record",title:"Recent work, with outcomes",qs:[
+   ["Your recent work: one or more recent projects, what happened, and the outcome.","Project name or area, two to three sentences, and the year. Specific outcomes tell a client more than a category list.","Track record › first example"],
+   ["Case study 2: a second recent project with its outcome and year.","","Track record › second example"],
+   ["May Vilaow contact the clients behind these examples, or link to references you have agreed to share?","","Track record › references"]]},
+  {label:"Section 7 · Fees",title:"What it costs, up front",fees:true,feeNote:"“Introduction via Vilaow” is always free for the client. The other figures above are only examples, not your fees; write your real fees below.",qs:[
+   ["Your real fees, in the same format as the example above.","The example figures are never published. Write your real fees; approximate ranges with the year let a client compare before the first call.","Fees › structure"],
+   ["What your fee covers, and what it does not.","","Fees › coverage"],
+   ["Your quote policy: fixed written quote before work starts, staged payments, or another structure.","","Fees › terms"]]},
+  {label:"Section 8 · Introductions",title:"Contact and response",qs:[
+   ["The contact details for introductions: email, phone, and WhatsApp if you use it.","These are passed to a client only after they ask for an introduction; they are not published on the profile.","Introduction › contact handoff"],
+   ["Your response commitment.","Vilaow tells clients that you will contact them within one business day of an introduction.","Next steps › commitment"],
+   ["Consent: when a client asks to be introduced, Vilaow may share your name and contact details with the client, and the client’s details with you.","Sign below with your finger or mouse to give your consent.","Next steps › consent"]]},
+  {label:"Section 9 · Photos",title:"Photos for the profile",intro:"Upload your photos here. They are sent to Vilaow together with your answers. Only the portrait photo is required.",qs:[
+   ["A clear portrait photo of you for the profile header.","Like a passport photo: only you, face clearly visible and looking at the camera, good light, plain background, no sunglasses or hat. No logos, group photos or cropped holiday photos. A photo that does not meet this will not be accepted.","Profile header"],
+   ["Up to four photos of your work or your coverage area.","Real photos only: projects, sites, the areas you serve. No stock imagery.","Profile › coverage photos"]]}
+ ],
+ profs:[
+  {name:"Real Estate Agent",sub:"Find the property",tpl:"real estate agent",hint10:"Answer the client’s real question: “Is this the right agent for me?” Two to four sentences.",
+   samples:["What is your total budget, including taxes, fees and any renovation you expect?","Which areas are you considering, and have you visited them in person yet?","What is the property for: holiday use, rental income, a permanent move, or a mix?","What are your non-negotiables: sea view, walk to the beach, parking, outdoor space?","What is your timeline, and when will you next be in Greece?","Is your financing in place, or does the purchase depend on a mortgage or a sale at home?","Will anyone else join the decision: spouse, family, an advisor?","Do you already have a Greek tax number (AFM) and a lawyer, or should we coordinate that too?"],
+   fees:[["Introduction via Vilaow","Free, no obligation"],["Buyer’s agent fee","Sample: 2% of purchase price, agreed in writing before viewings"],["What the fee covers","Search, viewings, negotiation, coordination through closing"]],over:{}},
+  {name:"Lawyer",sub:"Legal & contracts",tpl:"lawyer",hint10:"Answer the client’s real question: “Will this person protect me if something is wrong with the property?” Two to four sentences.",
+   samples:["Have you already found a property, or are you engaging me before the search begins?","Do you have a Greek tax number (AFM)? If not, that is where we start.","What is your citizenship and country of tax residence? It can affect where and how you may buy.","Are you buying in your own name, jointly, or through a company?","Will you be in Greece for the signing, or should we arrange a power of attorney?","Where are the funds held? Source-of-funds documentation will be needed for the bank and notary.","Is there anything known about the property’s history: inheritance, debts, planning issues?","Has any reservation agreement or deposit already been signed, and what timeline was agreed with the seller?"],
+   fees:[["Introduction via Vilaow","Free, no obligation"],["Due diligence & purchase handling","Sample: fixed €1,500–€2,500 per property"],["Power of attorney drafting","Sample: €150–€300, at the notary or a Greek consulate"]],
+   over:{14:["Your bar association and membership number.","For example: Athens Bar Association. Vilaow confirms active membership before the badge goes live.","Verification › Bar member"],16:["Two recent non-resident clients whom Vilaow may contact for a reference.","Names, countries and an email or phone for each.","Verification › Global"]}},
+  {name:"Civil Engineer",sub:"Survey & checks",tpl:"civil engineer",hint10:"Answer the client’s real question: “What is actually wrong with this building, and what will it cost me?” Two to four sentences.",
+   samples:["Is this an existing building, a plot, or a building still under construction?","Do you have the building permits and floor plans, or only the listing photos?","Are you buying and want a pre-purchase inspection, or do you already own the property?","Do you suspect any unauthorized additions or changes? They are common, usually fixable, and they affect the sale.","What is the building’s approximate age and construction type?","For a plot: do you need confirmation of how much you are allowed to build on it?","Is the check tied to a contract deadline, such as a pre-contract or a closing date?","Will you attend the inspection, or should I report with photos, video and a written English summary?"],
+   fees:[["Introduction via Vilaow","Free, no obligation"],["Pre-purchase technical inspection","Sample: €300–€600 depending on size, written report included"],["Plot buildability / legality study","Sample: €500–€900, quoted per case"]],
+   over:{14:["Your Technical Chamber of Greece (TEE) membership number.","","Verification › Licensed"],16:["One anonymized inspection report in English.","Vilaow reviews it for clarity, completeness and English quality before the badge goes live.","Verification › Report reviewed"]}},
+  {name:"Architect",sub:"Design & permits",tpl:"architect",hint10:"Answer the client’s real question: “Can this person turn what I imagine into something that gets a permit and gets built?” Two to four sentences.",
+   samples:["Is this a renovation, an extension, or a new build from an empty plot?","Do you already have an engineer or a contractor, or should I assemble the team?","How will you use the property: personal holidays, year-round living, rental guests? That drives the plan.","Can you share photos, plans or the listing link of what exists today?","What styles or reference projects do you like? A few links or images help more than adjectives.","What is your total budget for design and construction together?","Should I check permit constraints first: protected settlement, archaeology, forest land, height limits?","When do you want to start, and is there a deadline, such as a season you want to spend in the house?"],
+   fees:[["Introduction via Vilaow","Free, no obligation"],["Concept design","Sample: fixed €2,000–€4,000 depending on size"],["Full design & permit package","Sample: 6–9% of construction cost, staged"]],
+   over:{14:["Your Technical Chamber of Greece (TEE) membership and design licence number.","","Verification › Licensed"],16:["Three to five built projects, with photos or links.","Vilaow checks them against your published portfolio before the badge goes live.","Verification › Portfolio reviewed"]}},
+  {name:"Contractor",sub:"Build & renovate",tpl:"contractor",hint10:"Answer the client’s real question: “Will this crew finish on time, on budget, while I am abroad?” Two to four sentences.",
+   samples:["What is the scope: full renovation, specific rooms, exterior and pool, or a new build?","Do you have architectural plans and the necessary permits, or do you need help getting them?","What is your realistic budget range, and is it fixed or flexible?","When do you want the work done, and is there a hard deadline, such as a rental season?","Has a structural survey been done? Any known issues: damp, roof, electrics, plumbing?","Will you be on-site or abroad? Weekly photo and video updates are standard either way.","Are there access constraints: narrow road, no parking, an upstairs apartment, island logistics?","How do you want payments structured: staged against milestones, agreed in writing?"],
+   fees:[["Introduction via Vilaow","Free, no obligation"],["Full renovation","Sample: €800–€1,400 per m² depending on spec"],["Payment terms","Sample: staged against written milestones, nothing before a signed quote"]],
+   over:{14:["Your contractor registry entry and business registration number.","","Verification › Registered"],15:["Your liability insurance for works: provider and expiry date.","","Verification › Insured"],16:["Three recent clients whom Vilaow may call.","Ideally including at least one overseas owner who managed the project remotely.","Verification › References called"],17:["An active site the Vilaow team can visit: city and a suitable week.","","Verification › Site visited"]}},
+  {name:"Property Manager",sub:"Care & rentals",tpl:"property manager",hint10:"Answer the client’s real question: “Can I stop worrying about a house I only see twice a year?” Two to four sentences.",
+   samples:["Is the property for short-term holiday rentals, a long-term let, or your own use with upkeep between visits?","What are your income expectations, and do you have a target occupancy?","What condition is the property in today, and what does it need to be guest-ready?","Do you already take bookings, and on which platforms?","Is the property registered for short-term rental with an AMA number? If not, we handle the registration.","Who holds keys and handles emergencies today?","How involved do you want to be: approve every booking, or full handover with monthly reports?","Do you need guest services only, or also maintenance, gardening, pool care and bill payments?"],
+   fees:[["Introduction via Vilaow","Free, no obligation"],["Short-term rental management","Sample: 18–22% of rental income, all-inclusive"],["Caretaking between visits","Sample: €150–€300 per month depending on property"]],
+   over:{14:["Your business registration, and your short-term rental operation details.","","Verification › Registered"],15:["Your liability insurance: provider and expiry date.","","Verification › Insured"],16:["Three current owners whom Vilaow may call.","Ideally owners based abroad, matching the clients Vilaow serves.","Verification › References called"]}},
+  {name:"Tax Advisor",sub:"Tax & Golden Visa",tpl:"tax advisor",hint10:"Answer the client’s real question: “What will Greece actually cost me every year, and what do I owe at home?” Two to four sentences.",
+   samples:["What is your country of tax residence, and does it have a double-taxation treaty with Greece?","Are you buying as a private individual or through a company?","Will the property generate rental income, short-term or long-term?","Are you considering the Golden Visa or another residence permit tied to the purchase?","Do you already have a Greek tax number (AFM) and access to TAXISnet?","Are there other Greek income or assets in the picture: inheritance, existing property, a business?","Who will own the property: just you, spouses jointly, children? It affects transfer and inheritance tax later.","What stage are you at: planning the purchase, already an owner, or behind on filings?"],
+   fees:[["Introduction via Vilaow","Free, no obligation"],["Purchase & registration setup","Sample: fixed €800–€1,500 per purchase"],["Annual non-resident filings","Sample: €300–€600 per year"]],
+   over:{14:["Your registration number in the professional registry for tax advisors.","","Verification › Licensed"],16:["The countries your clients are taxed in.","For example: UK, Germany, the Netherlands, the US.","Verification › Global"]}}
+ ]
+},
+el:{
+ ui:{back:"← Και τα 7 ερωτηματολόγια",qof:(i)=>`Ερωτηματολόγιο ${i} από 7`,notice:"Τα δείγματα σε αυτήν τη φόρμα είναι ενδεικτικά placeholders, ποτέ απαντήσεις. Οι απαντήσεις αποθηκεύονται ως πρόχειρο μόνο σε αυτήν τη συσκευή· τίποτα δεν αποστέλλεται από τη σελίδα.",
+  next:"Επόμενη ενότητα →",prev:"← Προηγούμενη",review:"Έλεγχος & αποστολή",skip:"Μετάβαση στον έλεγχο & την αποστολή",ph:"Γράψτε την απάντησή σας εδώ…",saved:"Αποθηκεύτηκε ως πρόχειρο σε αυτήν τη συσκευή",
+  answered:(a,t)=>`${a} από ${t} ερωτήσεις απαντήθηκαν`,unanswered:"Ακόμη αναπάντητες:",copy:"Αντιγραφή όλων των απαντήσεων",copied:"Αντιγράφηκε",
+  finalLbl:"Τελευταίο βήμα · Αποστολή απαντήσεων",finalTitle:"Έλεγχος, αντιγραφή, αποστολή στη Vilaow",
+  finalTxt:"Αυτή η σελίδα δεν μεταδίδει τις απαντήσεις σας πουθενά. Όταν απαντηθεί κάθε ερώτηση, αντιγράψτε το πλήρες κείμενο παρακάτω και στείλτε το στη Vilaow, με τις φωτογραφίες σας επισυναπτόμενες στο ίδιο μήνυμα.",
+  manual:"Αν το κουμπί μπλοκαριστεί στη συσκευή σας, επιλέξτε το παραπάνω κείμενο και αντιγράψτε το χειροκίνητα. Οι φωτογραφίες επισυνάπτονται στο μήνυμά σας ξεχωριστά· δεν αποτελούν μέρος του αντιγραμμένου κειμένου.",
+  closeT:n=>`${n} ερωτήσεις, ένα προφίλ`,closeS:()=>"Απαντάτε τα πάντα μία φορά · Η Vilaow φτιάχνει το προφίλ σας · Τίποτα δεν δημοσιεύεται πριν την επαλήθευση",
+  foot:"Συνοδευτικό των επτά προτύπων προφίλ της Vilaow, συντάχθηκε 16 Νοε 2026. Τα δείγματα περιεχομένου σε αυτό το ερωτηματολόγιο είναι ενδεικτικά placeholders, ποτέ απαντήσεις. Οι απαντήσεις που πληκτρολογείτε εδώ παραμένουν σε αυτήν τη συσκευή ως πρόχειρο· στείλτε τες εσείς στη Vilaow με το κουμπί αντιγραφής παραπάνω. Τα σήματα εμφανίζονται μόνο αφού η Vilaow επαληθεύσει τα στοιχεία.",
+  sampleTag:"Δείγμα · όχι η απάντησή σας",keep:"Δωρεάν, χωρίς δέσμευση"},
+ landing:{title:"Ερωτηματολόγια ένταξης, ένα για κάθε επάγγελμα",eyebrow:"7 ερωτηματολόγια · Αγγλικά & Ελληνικά",
+  lead:"Επιλέξτε το επάγγελμά σας και απαντήστε με δικά σας λόγια. Κάθε απάντηση καταλήγει σε γνωστό πεδίο του προφίλ σας στη Vilaow.",
+  step:"Βήμα 1 · Το επάγγελμά σας",choose:"Επιλέξτε το επάγγελμά σας",
+  fillT:"Συμπληρώστε το εδώ, από το κινητό ή τον υπολογιστή σας",
+  fillP:"Κάθε ερωτηματολόγιο είναι λειτουργική φόρμα: επιλέγετε το επάγγελμά σας, πληκτρολογείτε τις απαντήσεις σας κάτω από κάθε ερώτηση και η σελίδα τις κρατά ως πρόχειρο σε αυτήν τη συσκευή. Όταν ολοκληρώσετε, αντιγράφετε τις ολοκληρωμένες απαντήσεις και τις στέλνετε στη Vilaow. Τίποτα δεν μεταδίδεται από αυτήν τη σελίδα και τα δείγματα περιεχομένου από τα πρότυπα εμφανίζονται μόνο ως ενδεικτικά placeholders, ποτέ ως προεπιλεγμένες απαντήσεις.",
+  howTag:"Πώς λειτουργεί",howT:"Από το ερωτηματολόγιο στο δημόσιο προφίλ",
+  how:["Ανοίξτε το ερωτηματολόγιο για το επάγγελμά σας, στα αγγλικά ή στα ελληνικά.","Απαντήστε σε κάθε ερώτηση με δικά σας λόγια. Οι απαντήσεις αποθηκεύονται αυτόματα ως πρόχειρο μόνο σε αυτήν τη συσκευή· τα δείγματα περιεχομένου είναι ενδεικτικά placeholders και δεν μετρούν ποτέ ως απαντήσεις.","Αντιγράψτε τις ολοκληρωμένες απαντήσεις σας με το κουμπί στο τέλος και στείλτε τες στη Vilaow, μαζί με τις φωτογραφίες σας.","Η Vilaow επαληθεύει ανεξάρτητα τα στοιχεία: άδεια ή μητρώο, ασφάλιση, συστάσεις, χαρτοφυλάκιο και τη δια ζώσης συνέντευξη. Ό,τι υποβάλλετε είναι ο δικός σας ισχυρισμός· τα σήματα ενεργοποιούνται μόνο μετά την επαλήθευση.","Το προφίλ σας συναρμολογείται από τις επαληθευμένες απαντήσεις και δημοσιεύεται στη Vilaow."],
+  sharedTag:"Κοινά",sharedT:"Τι ρωτά κάθε ερωτηματολόγιο",
+  sharedP:"Εννέα ενότητες με την ίδια σειρά και για τα επτά επαγγέλματα: τα βασικά στοιχεία, η περιοχή εξυπηρέτησης, σε ποιον ταιριάζει ο επαγγελματίας, οι ερωτήσεις πρώτης επικοινωνίας, τα στοιχεία επαλήθευσης, τα παραδείγματα δουλειάς, οι αμοιβές, οι δεσμεύσεις επικοινωνίας και οι φωτογραφίες. Η περιοχή εξυπηρέτησης ρωτιέται παντού με τον ίδιο τρόπο: πραγματική κάλυψη, που εμφανίζεται στο προφίλ ως υπο-περιοχές κάτω από τη γραμμή του γραφείου.",
+  tailTag:"Εξειδικευμένα",tailT:"Τι αλλάζει ανάμεσα στα επαγγέλματα",
+  tailP:"Τα στοιχεία επαλήθευσης (δικηγορικός σύλλογος για δικηγόρους, Τεχνικό Επιμελητήριο Ελλάδος για μηχανικούς και αρχιτέκτονες, συστάσεις και επισκέψεις εργοταξίου για εργολάβους και διαχειριστές ακινήτων), η δομή αμοιβών και τα δείγματα ερωτήσεων πρώτης επικοινωνίας είναι ειδικά για κάθε επάγγελμα. Οι ερωτήσεις ενός δικηγόρου είναι άχρηστες για έναν εργολάβο· τα ερωτηματολόγια τις κρατούν ξεχωριστές.",
+  foot:"Συνοδευτικό των επτά προτύπων προφίλ, συντάχθηκε 16 Νοε 2026. Οι απαντήσεις που πληκτρολογούνται εδώ παραμένουν στη συσκευή ως πρόχειρο και αποστέλλονται στη Vilaow από τον ίδιο τον επαγγελματία, όχι από αυτήν τη σελίδα. Τίποτα εδώ δεν αλλάζει τον ζωντανό ιστότοπο valow-mono.vercel.app."},
+ secs:[
+  {label:"Ενότητα 1 · Βασικά",title:"Τα βασικά στοιχεία",intro:"Αυτές οι απαντήσεις εμφανίζονται στην κορυφή του προφίλ σας.",qs:[
+   ["Το πλήρες ονοματεπώνυμό σας, ακριβώς όπως πρέπει να εμφανίζεται στην κορυφή του προφίλ.","","Κεφαλίδα προφίλ"],
+   ["Η ειδικότητά σας σε μια σύντομη γραμμή.","Για παράδειγμα: «Κατοικίες / εξοχικά» ή «Έλεγχοι πριν την αγορά & ελέγχοι νομιμότητας».","Κεφαλίδα + Με μια ματιά › Εξειδίκευση"],
+   ["Η τοποθεσία του γραφείου σας: πόλη και περιφέρεια.","Ένα γραφείο ανά προφίλ. Αν έχετε περισσότερα, αναφέρετε το κύριο.","Με μια ματιά › Έδρα γραφείου"],
+   ["Τα χρόνια επαγγελματικής σας εμπειρίας.","","Στατιστικό κεφαλίδας + Με μια ματιά › Εμπειρία"],
+   ["Οι γλώσσες στις οποίες εργάζεστε, από την πιο δυνατή πρώτα.","","Στατιστικό κεφαλίδας + Με μια ματιά › Γλώσσες"]]},
+  {label:"Ενότητα 2 · Περιοχή εξυπηρέτησης",title:"Πού εργάζεστε",note:["Πώς εμφανίζεται στο προφίλ σας","Το προφίλ σας δείχνει τις περιοχές που επιλέγετε εδώ, ακριβώς κάτω από την έδρα του γραφείου σας. Επιλέξτε μόνο τις περιοχές που πραγματικά καλύπτετε."],qs:[
+   ["Πού εργάζεστε πραγματικά; Αναφέρετε την περιφέρεια ή τις περιφέρειες που εξυπηρετείτε.","Απαντήστε για την πραγματική σας κάλυψη. Αν εργάζεστε όντως σε περισσότερες από μία περιφέρειες, πείτε το και αναφέρετε καθεμία.","Με μια ματιά › Περιοχή εξυπηρέτησης"],
+   ["Μέσα σε κάθε περιφέρεια, οι υπο-περιοχές που εξυπηρετείτε, κατά σειρά σημαντικότητας.","Αναφέρετε μόνο μέρη που καλύπτετε πραγματικά. Το προφίλ εμφανίζει τις υπο-περιοχές ως απλή γραμμή κάτω από τη γραμμή του γραφείου· όταν το γραφείο βρίσκεται ήδη μέσα στην περιφέρεια, το όνομα της περιφέρειας δεν επαναλαμβάνεται. Μια λίστα ασύνδετων περιοχών που δεν εξυπηρετείτε πραγματικά δεν μπορεί να δημοσιευθεί.","Με μια ματιά › Περιοχή εξυπηρέτησης"],
+   ["Η κύρια περιοχή σας: εκεί όπου γίνεται το μεγαλύτερο μέρος της δουλειάς σας.","","Με μια ματιά › Περιοχή εξυπηρέτησης"],
+   ["Περιοχές που καλύπτετε μόνο κατόπιν συνεννόησης.","","Με μια ματιά › Περιοχή εξυπηρέτησης"]]},
+  {label:"Ενότητα 3 · Σε ποιον ταιριάζετε",title:"Σε ποιον ταιριάζετε καλύτερα",qs:[
+   ["Μια σύντομη, ειλικρινής παράγραφος για το ποιον εξυπηρετείτε καλύτερα.","@HINT10","Σε ποιον ταιριάζετε › εισαγωγή"],
+   ["Τύποι πελατών: οι πελάτες με τους οποίους συνεργάζεστε περισσότερο.","Πατήστε τα παραδείγματα που σας ταιριάζουν ή γράψτε τα δικά σας, χωρισμένα με κόμμα. Τουλάχιστον δύο.","Σε ποιον ταιριάζετε › πρώτη γραμμή"],
+   ["Τύπος πελάτη 2: μια ακόμη ομάδα που εξυπηρετείτε ιδιαίτερα καλά και γιατί.","","Σε ποιον ταιριάζετε › δεύτερη γραμμή"]]},
+  {label:"Ενότητα 4 · Πρώτη επικοινωνία",title:"Τι θα ρωτήσετε έναν νέο πελάτη",intro:"Το προφίλ σας δείχνει τις ερωτήσεις που κάνετε σε έναν νέο πελάτη στην πρώτη επικοινωνία, ώστε ο πελάτης να έρχεται προετοιμασμένος. Οι οκτώ ερωτήσεις παρακάτω είναι μόνο παραδείγματα. Γράψτε τις δικές σας 4 έως 6 ερωτήσεις· μπορείτε να αντιγράψετε όποιο παράδειγμα σας ταιριάζει.",samples:true,qs:[
+   ["Οι ερωτήσεις σας για την πρώτη επικοινωνία: γράψτε 4 έως 6 ερωτήσεις (τουλάχιστον 4, το πολύ 6), μία ανά γραμμή.","Γράψτε τη λίστα με δικά σας λόγια. Αν κάποιο δείγμα ταιριάζει, αντιγράψτε το ρητά στη λίστα σας· τίποτα δεν μεταφέρεται από προεπιλογή.","Πρώτη επικοινωνία › δημοσιευμένες ερωτήσεις"]]},
+  {label:"Ενότητα 5 · Επαλήθευση",title:"Τα στοιχεία πίσω από τα σήματα",intro:"Τα σήματα «Verified by Vilaow» είναι κοινά για όλα τα επαγγέλματα· τα στοιχεία πίσω τους όχι. Ό,τι υποβάλλετε σε αυτήν την ενότητα είναι ο δικός σας ισχυρισμός και τα υποστηρικτικά σας στοιχεία. Ένα σήμα εμφανίζεται στο προφίλ μόνο αφού η Vilaow το επαληθεύσει ανεξάρτητα· τίποτα από όσα γράφετε εδώ δεν χορηγεί σήμα από μόνο του.",qs:[
+   ["Ο αριθμός της επαγγελματικής σας άδειας και το μητρώο που την εξέδωσε.","Η Vilaow τον επανελέγχει στο μητρώο έκδοσης πριν ενεργοποιηθεί το σήμα.","Επαλήθευση › Αδειούχος"],
+   ["Η επαγγελματική σας ασφάλεια αστικής ευθύνης: ασφαλιστική εταιρεία και ημερομηνία λήξης.","","Επαλήθευση › Ασφαλισμένος"],
+   ["Δύο πρόσφατοι πελάτες από το εξωτερικό με τους οποίους η Vilaow μπορεί να επικοινωνήσει για σύσταση.","Ονόματα, χώρες και ένα email ή τηλέφωνο για καθέναν.","Επαλήθευση › Διεθνής εμπειρία"],
+   ["Η διαθεσιμότητά σας για δια ζώσης συνέντευξη με την ομάδα της Vilaow: πόλη και μερικές κατάλληλες εβδομάδες.","","Επαλήθευση › Συνέντευξη"]]},
+  {label:"Ενότητα 6 · Παραδείγματα δουλειάς",title:"Πρόσφατη δουλειά, με αποτελέσματα",qs:[
+   ["Η πρόσφατη δουλειά σας: ένα ή περισσότερα πρόσφατα έργα, τι έγινε και ποιο ήταν το αποτέλεσμα.","Όνομα ή περιοχή του έργου, δύο έως τρεις προτάσεις και το έτος. Τα συγκεκριμένα αποτελέσματα λένε στον πελάτη περισσότερα από μια λίστα κατηγοριών.","Παραδείγματα δουλειάς › πρώτο παράδειγμα"],
+   ["Παράδειγμα έργου 2: ένα δεύτερο πρόσφατο έργο με το αποτέλεσμα και το έτος του.","","Παραδείγματα δουλειάς › δεύτερο παράδειγμα"],
+   ["Μπορεί η Vilaow να επικοινωνήσει με τους πελάτες πίσω από αυτά τα παραδείγματα ή να συνδέσει συστάσεις που έχετε συμφωνήσει να μοιραστείτε;","","Παραδείγματα δουλειάς › συστάσεις"]]},
+  {label:"Ενότητα 7 · Αμοιβές",title:"Πόσο κοστίζει, από την αρχή",fees:true,feeNote:"Η «Σύσταση μέσω Vilaow» είναι πάντα δωρεάν για τον πελάτη. Τα υπόλοιπα νούμερα παραπάνω είναι μόνο παραδείγματα, όχι οι αμοιβές σας· γράψτε τις πραγματικές σας αμοιβές παρακάτω.",qs:[
+   ["Οι πραγματικές σας αμοιβές, στην ίδια μορφή με το παραπάνω παράδειγμα.","Τα νούμερα του παραδείγματος δεν δημοσιεύονται ποτέ. Γράψτε τις πραγματικές σας αμοιβές· ενδεικτικά εύρη με το έτος βοηθούν τον πελάτη να συγκρίνει πριν την πρώτη επικοινωνία.","Αμοιβές › δομή"],
+   ["Τι καλύπτει η αμοιβή σας και τι όχι.","","Αμοιβές › κάλυψη"],
+   ["Η πολιτική προσφορών σας: σταθερή γραπτή προσφορά πριν την έναρξη, δόσεις ή άλλη δομή.","","Αμοιβές › όροι"]]},
+  {label:"Ενότητα 8 · Συστάσεις",title:"Επικοινωνία και ανταπόκριση",qs:[
+   ["Τα στοιχεία επικοινωνίας για συστάσεις: email, τηλέφωνο και WhatsApp αν το χρησιμοποιείτε.","Δίνονται στον πελάτη μόνο αφού ζητήσει σύσταση· δεν δημοσιεύονται στο προφίλ.","Σύσταση › διαβίβαση επικοινωνίας"],
+   ["Η δέσμευσή σας για χρόνο απάντησης.","Η Vilaow λέει στους πελάτες ότι θα επικοινωνήσετε μαζί τους εντός μιας εργάσιμης ημέρας από τη σύσταση.","Επόμενα βήματα › δέσμευση"],
+   ["Συναίνεση: όταν ένας πελάτης ζητά σύσταση, η Vilaow μπορεί να μοιραστεί το όνομα και τα στοιχεία επικοινωνίας σας με τον πελάτη, και τα στοιχεία του πελάτη με εσάς.","Υπογράψτε παρακάτω με το δάχτυλο ή το ποντίκι για να δώσετε τη συναίνεσή σας.","Επόμενα βήματα › συναίνεση"]]},
+  {label:"Ενότητα 9 · Φωτογραφίες",title:"Φωτογραφίες για το προφίλ",intro:"Ανεβάστε τις φωτογραφίες σας εδώ. Αποστέλλονται στη Vilaow μαζί με τις απαντήσεις σας. Μόνο η φωτογραφία πορτρέτου είναι υποχρεωτική.",qs:[
+   ["Μια καθαρή φωτογραφία πορτρέτου σας για την κεφαλίδα του προφίλ.","Όπως μια φωτογραφία διαβατηρίου: μόνο εσείς, με το πρόσωπο καθαρά ορατό και το βλέμμα στην κάμερα, καλό φωτισμό, ουδέτερο φόντο, χωρίς γυαλιά ηλίου ή καπέλο. Όχι λογότυπα, ομαδικές φωτογραφίες ή κομμένες φωτογραφίες από διακοπές. Φωτογραφία που δεν πληροί αυτά τα κριτήρια δεν θα γίνει δεκτή.","Κεφαλίδα προφίλ"],
+   ["Έως τέσσερις φωτογραφίες της δουλειάς σας ή της περιοχής κάλυψής σας.","Μόνο πραγματικές φωτογραφίες: έργα, εργοτάξια, οι περιοχές που εξυπηρετείτε. Όχι stock εικόνες.","Προφίλ › φωτογραφίες κάλυψης"]]}
+ ],
+ profs:[
+  {name:"Κτηματομεσίτης",sub:"Εύρεση ακινήτου",tplG:"του/της κτηματομεσίτη",hint10:"Απαντήστε στο πραγματικό ερώτημα του πελάτη: «Είναι αυτός ο κατάλληλος μεσίτης για μένα;» Δύο έως τέσσερις προτάσεις.",
+   samples:["Ποιος είναι ο συνολικός σας προϋπολογισμός, συμπεριλαμβανομένων φόρων, τελών και τυχόν ανακαίνισης;","Ποιες περιοχές εξετάζετε και τις έχετε επισκεφθεί ο ίδιος;","Σε τι προορίζεται το ακίνητο: για διακοπές, για εισόδημα από ενοίκια, για μόνιμη μετεγκατάσταση ή για συνδυασμό;","Ποια είναι τα απαράβατα για εσάς: θέα στη θάλασσα, κοντινή παραλία, πάρκινγκ, εξωτερικός χώρος;","Ποιο είναι το χρονοδιάγραμμά σας και πότε θα ξαναέρθετε στην Ελλάδα;","Είναι έτοιμη η χρηματοδότησή σας ή η αγορά εξαρτάται από δάνειο ή πώληση στη χώρα σας;","Θα συμμετάσχει κάποιος άλλος στην απόφαση: σύζυγος, οικογένεια, σύμβουλος;","Έχετε ήδη ελληνικό ΑΦΜ και δικηγόρο ή θα πρέπει να το συντονίσουμε κι αυτό;"],
+   fees:[["Σύσταση μέσω Vilaow","Δωρεάν, χωρίς δέσμευση"],["Αμοιβή μεσίτη αγοραστή","Δείγμα: 2% επί της τιμής αγοράς, συμφωνημένο γραπτώς πριν από τις επισκέψεις"],["Τι καλύπτει η αμοιβή","Αναζήτηση, επισκέψεις, διαπραγμάτευση, συντονισμός έως την ολοκλήρωση"]],over:{}},
+  {name:"Δικηγόρος",sub:"Νομικά & συμβόλαια",tplG:"του/της δικηγόρο",hint10:"Απαντήστε στο πραγματικό ερώτημα του πελάτη: «Θα με προστατέψει αυτός ο άνθρωπος αν κάτι δεν πάει καλά με το ακίνητο;» Δύο έως τέσσερις προτάσεις.",
+   samples:["Έχετε ήδη βρει ακίνητο ή με προσλαμβάνετε πριν ξεκινήσει η αναζήτηση;","Έχετε ελληνικό ΑΦΜ; Αν όχι, από εκεί ξεκινάμε.","Ποια είναι η υπηκοότητά σας και η χώρα φορολογικής κατοικίας σας; Μπορεί να επηρεάσει πού και πώς μπορείτε να αγοράσετε.","Αγοράζετε στο όνομά σας, από κοινού ή μέσω εταιρείας;","Θα είστε στην Ελλάδα για την υπογραφή ή να κανονίσουμε πληρεξούσιο;","Πού βρίσκονται τα κεφάλαια; Θα χρειαστεί τεκμηρίωση προέλευσης για την τράπεζα και τον συμβολαιογράφο.","Είναι γνωστό κάτι για το ιστορικό του ακινήτου: κληρονομιά, χρέη, πολεοδομικά ζητήματα;","Έχει υπογραφεί ήδη κάποια συμφωνία κράτησης ή προκαταβολή και ποιο χρονοδιάγραμμα συμφωνήθηκε με τον πωλητή;"],
+   fees:[["Σύσταση μέσω Vilaow","Δωρεάν, χωρίς δέσμευση"],["Νομικός έλεγχος & διεκπεραίωση αγοράς","Δείγμα: σταθερά €1.500–€2.500 ανά ακίνητο"],["Σύνταξη πληρεξουσίου","Δείγμα: €150–€300, στο συμβολαιογράφο ή σε ελληνικό προξενείο"]],
+   over:{14:["Ο δικηγορικός σας σύλλογος και ο αριθμός μητρώου σας.","Για παράδειγμα: Δικηγορικός Σύλλογος Αθηνών. Η Vilaow επιβεβαιώνει την ενεργή συνδρομή πριν ενεργοποιηθεί το σήμα.","Επαλήθευση › Μέλος ΔΣ"],16:["Δύο πρόσφατοι πελάτες μη κάτοικοι Ελλάδας με τους οποίους η Vilaow μπορεί να επικοινωνήσει για σύσταση.","Ονόματα, χώρες και ένα email ή τηλέφωνο για καθέναν.","Επαλήθευση › Διεθνής εμπειρία"]}},
+  {name:"Πολιτικός μηχανικός",sub:"Αυτοψία & έλεγχοι",tplG:"του/της πολιτικό μηχανικό",hint10:"Απαντήστε στο πραγματικό ερώτημα του πελάτη: «Τι προβλήματα έχει πραγματικά αυτό το κτίριο και πόσο θα μου κοστίσουν;» Δύο έως τέσσερις προτάσεις.",
+   samples:["Πρόκειται για υπάρχον κτίριο, για οικόπεδο ή για κτίριο υπό κατασκευή;","Έχετε τις οικοδομικές άδειες και τα σχέδια ή μόνο τις φωτογραφίες της αγγελίας;","Αγοράζετε και θέλετε έλεγχο πριν την αγορά ή είστε ήδη ιδιοκτήτης;","Υποψιάζεστε αυθαίρετες προσθήκες ή αλλαγές; Είναι συνηθισμένες, συνήθως τακτοποιούνται και επηρεάζουν την πώληση.","Ποια είναι περίπου η ηλικία και ο τύπος κατασκευής του κτιρίου;","Για οικόπεδο: χρειάζεστε επιβεβαίωση για το πόσο επιτρέπεται να χτίσετε;","Συνδέεται ο έλεγχος με προθεσμία συμβολαίου, όπως προσύμφωνο ή ημερομηνία ολοκλήρωσης;","Θα παρευρεθείτε στην αυτοψία ή να σας στείλω αναφορά με φωτογραφίες, βίντεο και γραπτή περίληψη στα αγγλικά;"],
+   fees:[["Σύσταση μέσω Vilaow","Δωρεάν, χωρίς δέσμευση"],["Τεχνικός έλεγχος πριν την αγορά","Δείγμα: €300–€600 ανάλογα με το μέγεθος, με γραπτή έκθεση"],["Μελέτη δομησιμότητας / νομιμότητας οικοπέδου","Δείγμα: €500–€900, κατά περίπτωση"]],
+   over:{14:["Ο αριθμός μητρώου σας στο Τεχνικό Επιμελητήριο Ελλάδος (ΤΕΕ).","","Επαλήθευση › Αδειούχος"],16:["Μια ανωνυμοποιημένη έκθεση ελέγχου στα αγγλικά.","Η Vilaow την αξιολογεί για σαφήνεια, πληρότητα και ποιότητα αγγλικών πριν ενεργοποιηθεί το σήμα.","Επαλήθευση › Αξιολογημένη έκθεση"]}},
+  {name:"Αρχιτέκτονας",sub:"Σχεδιασμός & άδειες",tplG:"του/της αρχιτέκτονα",hint10:"Απαντήστε στο πραγματικό ερώτημα του πελάτη: «Μπορεί αυτός ο άνθρωπος να μετατρέψει αυτό που φαντάζομαι σε κάτι που θα πάρει άδεια και θα χτιστεί;» Δύο έως τέσσερις προτάσεις.",
+   samples:["Πρόκειται για ανακαίνιση, για επέκταση ή για νέα κατασκευή σε κενό οικόπεδο;","Έχετε ήδη μηχανικό ή εργολάβο ή να συγκροτήσω εγώ την ομάδα;","Πώς θα χρησιμοποιείτε το ακίνητο: προσωπικές διακοπές, μόνιμη διαμονή, φιλοξενία ενοικιαστών; Αυτό καθορίζει τη μελέτη.","Μπορείτε να μοιραστείτε φωτογραφίες, σχέδια ή τον σύνδεσμο της αγγελίας για ό,τι υπάρχει σήμερα;","Ποια στυλ ή έργα αναφοράς σας αρέσουν; Μερικοί σύνδεσμοι ή εικόνες βοηθούν περισσότερο από επίθετα.","Ποιος είναι ο συνολικός σας προϋπολογισμός για σχεδιασμό και κατασκευή μαζί;","Να ελέγξω πρώτα τους πολεοδομικούς περιορισμούς: παραδοσιακός οικισμός, αρχαιολογία, δασική έκταση, όρια ύψους;","Πότε θέλετε να ξεκινήσετε και υπάρχει προθεσμία, όπως μια σεζόν που θέλετε να περάσετε στο σπίτι;"],
+   fees:[["Σύσταση μέσω Vilaow","Δωρεάν, χωρίς δέσμευση"],["Προσχέδιο (concept)","Δείγμα: σταθερά €2.000–€4.000 ανάλογα με το μέγεθος"],["Πλήρες πακέτο σχεδιασμού & αδειοδότησης","Δείγμα: 6–9% του κόστους κατασκευής, σε δόσεις"]],
+   over:{14:["Η εγγραφή σας στο Τεχνικό Επιμελητήριο Ελλάδος (ΤΕΕ) και ο αριθμός της άδειας σχεδιασμού σας.","","Επαλήθευση › Αδειούχος"],16:["Τρία έως πέντε ολοκληρωμένα έργα, με φωτογραφίες ή συνδέσμους.","Η Vilaow τα συγκρίνει με το δημοσιευμένο σας χαρτοφυλάκιο πριν ενεργοποιηθεί το σήμα.","Επαλήθευση › Αξιολογημένο χαρτοφυλάκιο"]}},
+  {name:"Εργολάβος",sub:"Κατασκευή & ανακαίνιση",tplG:"του/της εργολάβο",hint10:"Απαντήστε στο πραγματικό ερώτημα του πελάτη: «Θα τελειώσει αυτό το συνεργείο στην ώρα του και εντός προϋπολογισμού, όσο είμαι στο εξωτερικό;» Δύο έως τέσσερις προτάσεις.",
+   samples:["Ποιο είναι το εύρος των εργασιών: ολική ανακαίνιση, συγκεκριμένα δωμάτια, εξωτερικός χώρος και πισίνα ή νέα κατασκευή;","Έχετε αρχιτεκτονικά σχέδια και τις απαραίτητες άδειες ή χρειάζεστε βοήθεια για να τις αποκτήσετε;","Ποιο είναι το ρεαλιστικό εύρος προϋπολογισμού σας και είναι σταθερό ή ευέλικτο;","Πότε θέλετε να ολοκληρωθούν οι εργασίες και υπάρχει αυστηρή προθεσμία, όπως μια τουριστική σεζόν;","Έχει γίνει στατικός έλεγχος; Υπάρχουν γνωστά προβλήματα: υγρασία, σκεπή, ηλεκτρολογικά, υδραυλικά;","Θα είστε στο εργοτάξιο ή στο εξωτερικό; Εβδομαδιαίες ενημερώσεις με φωτογραφίες και βίντεο ισχύουν και στις δύο περιπτώσεις.","Υπάρχουν περιορισμοί πρόσβασης: στενός δρόμος, έλλειψη πάρκινγκ, διαμέρισμα σε όροφο, νησιωτικά logistics;","Πώς θέλετε να δομηθούν οι πληρωμές: σε δόσεις με ορόσημα, συμφωνημένες γραπτώς;"],
+   fees:[["Σύσταση μέσω Vilaow","Δωρεάν, χωρίς δέσμευση"],["Ολική ανακαίνιση","Δείγμα: €800–€1.400 ανά τ.μ. ανάλογα με τις προδιαγραφές"],["Όροι πληρωμής","Δείγμα: σε δόσεις με γραπτά ορόσημα, τίποτα πριν από υπογεγραμμένη προσφορά"]],
+   over:{14:["Η εγγραφή σας στο μητρώο εργολάβων και ο αριθμός εγγραφής της επιχείρησής σας.","","Επαλήθευση › Εγγεγραμμένος"],15:["Η ασφάλεια αστικής ευθύνης για τα έργα σας: ασφαλιστική εταιρεία και ημερομηνία λήξης.","","Επαλήθευση › Ασφαλισμένος"],16:["Τρεις πρόσφατοι πελάτες στους οποίους η Vilaow μπορεί να τηλεφωνήσει.","Ιδανικά να περιλαμβάνει τουλάχιστον έναν ιδιοκτήτη από το εξωτερικό που διαχειρίστηκε το έργο εξ αποστάσεως.","Επαλήθευση › Επαληθευμένες συστάσεις"],17:["Ένα ενεργό εργοτάξιο που μπορεί να επισκεφθεί η ομάδα της Vilaow: πόλη και μια κατάλληλη εβδομάδα.","","Επαλήθευση › Επίσκεψη εργοταξίου"]}},
+  {name:"Διαχειριστής ακινήτων",sub:"Φροντίδα & ενοικιάσεις",tplG:"του/της διαχειριστή ακινήτων",hint10:"Απαντήστε στο πραγματικό ερώτημα του πελάτη: «Μπορώ να σταματήσω να ανησυχώ για ένα σπίτι που βλέπω δύο φορές το χρόνο;» Δύο έως τέσσερις προτάσεις.",
+   samples:["Το ακίνητο προορίζεται για βραχυχρόνιες τουριστικές μισθώσεις, για μακροχρόνια ενοικίαση ή για δική σας χρήση με συντήρηση μεταξύ επισκέψεων;","Ποιες είναι οι προσδοκίες σας για έσοδα και έχετε στόχο πληρότητας;","Σε τι κατάσταση βρίσκεται σήμερα το ακίνητο και τι χρειάζεται για να είναι έτοιμο για επισκέπτες;","Δέχεστε ήδη κρατήσεις και σε ποιες πλατφόρμες;","Είναι το ακίνητο εγγεγραμμένο για βραχυχρόνια μίσθωση με ΑΜΑ; Αν όχι, αναλαμβάνουμε την εγγραφή.","Ποιος κρατά κλειδιά και χειρίζεται επείγοντα σήμερα;","Πόσο εμπλεκόμενος θέλετε να είστε: έγκριση κάθε κράτησης ή πλήρης ανάθεση με μηνιαίες αναφορές;","Χρειάζεστε μόνο υπηρεσίες φιλοξενίας ή και συντήρηση, κήπο, πισίνα και πληρωμές λογαριασμών;"],
+   fees:[["Σύσταση μέσω Vilaow","Δωρεάν, χωρίς δέσμευση"],["Διαχείριση βραχυχρόνιας μίσθωσης","Δείγμα: 18–22% επί των εσόδων από ενοίκια, όλα περιλαμβανόμενα"],["Φύλαξη & συντήρηση μεταξύ επισκέψεων","Δείγμα: €150–€300 τον μήνα ανάλογα με το ακίνητο"]],
+   over:{14:["Η εγγραφή της επιχείρησής σας και τα στοιχεία λειτουργίας βραχυχρόνιας μίσθωσης.","","Επαλήθευση › Εγγεγραμμένος"],15:["Η ασφάλεια αστικής ευθύνης σας: ασφαλιστική εταιρεία και ημερομηνία λήξης.","","Επαλήθευση › Ασφαλισμένος"],16:["Τρεις τρέχοντες ιδιοκτήτες στους οποίους η Vilaow μπορεί να τηλεφωνήσει.","Ιδανικά ιδιοκτήτες που διαμένουν στο εξωτερικό, όπως οι πελάτες που εξυπηρετεί η Vilaow.","Επαλήθευση › Επαληθευμένες συστάσεις"]}},
+  {name:"Φοροτεχνικός",sub:"Φορολογικά & Golden Visa",tplG:"του/της φοροτεχνικό",hint10:"Απαντήστε στο πραγματικό ερώτημα του πελάτη: «Πόσο θα μου κοστίζει πραγματικά η Ελλάδα κάθε χρόνο και τι χρωστάω στη χώρα μου;» Δύο έως τέσσερις προτάσεις.",
+   samples:["Ποια είναι η χώρα φορολογικής κατοικίας σας και έχει σύμβαση αποφυγής διπλής φορολογίας με την Ελλάδα;","Αγοράζετε ως ιδιώτης ή μέσω εταιρείας;","Θα αποφέρει το ακίνητο εισόδημα από ενοίκια, βραχυχρόνια ή μακροχρόνια μίσθωση;","Εξετάζετε τη Golden Visa ή άλλη άδεια διαμονής συνδεδεμένη με την αγορά;","Έχετε ήδη ελληνικό ΑΦΜ και πρόσβαση στο TAXISnet;","Υπάρχουν άλλα ελληνικά εισοδήματα ή περιουσιακά στοιχεία: κληρονομιά, υπάρχον ακίνητο, επιχείρηση;","Ποιος θα είναι ιδιοκτήτης: μόνο εσείς, από κοινού με τη σύζυγο, τα παιδιά; Επηρεάζει τον φόρο μεταβίβασης και κληρονομιάς αργότερα.","Σε ποιο στάδιο βρίσκεστε: σχεδιάζετε την αγορά, είστε ήδη ιδιοκτήτης ή έχετε εκκρεμείς δηλώσεις;"],
+   fees:[["Σύσταση μέσω Vilaow","Δωρεάν, χωρίς δέσμευση"],["Ρύθμιση αγοράς & εγγραφών","Δείγμα: σταθερά €800–€1.500 ανά αγορά"],["Ετήσιες δηλώσεις μη κατοίκου","Δείγμα: €300–€600 τον χρόνο"]],
+   over:{14:["Ο αριθμός εγγραφής σας στο επαγγελματικό μητρώο φοροτεχνικών.","","Επαλήθευση › Αδειούχος"],16:["Οι χώρες στις οποίες φορολογούνται οι πελάτες σας.","Για παράδειγμα: Ηνωμένο Βασίλειο, Γερμανία, Ολλανδία, ΗΠΑ.","Επαλήθευση › Διεθνής εμπειρία"]}}
+ ]
+}};
+/* ---------- PROFESSION-SPECIFIC TAILORING (all sections) ---------- */
+const X={
+en:[
+ {sec6:"Recent purchases you handled",over:{
+  2:["Your specialty in one short line.","For example: “Holiday homes and villas in Chania” or “Apartments and investment property in Athens”."],
+  4:["Your years of experience as a real estate agent."],
+  5:["The languages you work in with buyers, strongest first.","Include only languages you can use at viewings and in negotiation, not only by email."],
+  6:["Where do you actually sell? List the region or regions where you know the market and arrange viewings.","Answer for your real coverage. If you genuinely work across more than one region, say so and list each."],
+  8:["Your primary area: where you know the market best and do most of your sales."],
+  9:["Areas you cover only by arrangement, for example through a partner agent."],
+  11:["Client types: the clients you work with most.","Tap the examples that fit you, or write your own, separated by commas. At least two."],
+  14:["Your registration number in the Registry of Real Estate Agents (GEMI).","Vilaow re-checks it against the registry before the badge goes live."],
+  18:["Recent purchases: one or more properties you recently helped a buyer find and buy.","Area and property type, what the buyer was looking for, how you found it, the result (price agreed, time to closing) and the year."],
+  19:["Purchase 2: a second recent purchase, ideally for a buyer from abroad, with the result and year."],
+  20:["May Vilaow contact the buyers behind these examples for a short reference?"],
+  22:["What your fee covers, and what it does not.","For example: whether VAT is included, and who pays the fee: the buyer, the seller or both."],
+  23:["When and how your fee is paid.","For example: on signing the final contract at the notary, against an invoice."],
+  28:["Up to four photos of properties you have sold or of the areas you cover.","Real photos only, with the owners’ permission. No stock imagery."]}},
+ {sec6:"Typical cases, anonymised",over:{
+  2:["Your specialty in one short line.","For example: “Property purchases for foreign buyers” or “Real estate, inheritance and Golden Visa”."],
+  4:["Your years in practice as a lawyer."],
+  5:["The languages you can advise in and explain contracts in, strongest first.","Contracts are signed in Greek. Say whether you provide written translations or summaries."],
+  6:["Where do you handle property transactions? List the region or regions.","Include where you attend notaries and land registries in person, and say whether you also handle files elsewhere in Greece remotely."],
+  7:["Within each region, the towns or areas you handle files in most often, in order of importance.","List only places you really cover. The profile displays sub-areas as a plain row under the office line; when the office already sits inside the region, the region name is not repeated. A list of disconnected places you do not actually serve cannot be published."],
+  8:["Your primary area: where most of your property files are."],
+  9:["Areas you cover only by arrangement, for example through a partner lawyer."],
+  11:["Client types: the clients you work with most.","Tap the examples that fit you, or write your own, separated by commas. At least two."],
+  18:["Recent cases: one or more property files you handled, without names.","What you checked, what you found (for example a gap in the title, an unregistered addition, a debt on the property), how it was resolved, and the year. Leave out anything confidential."],
+  19:["Case 2: another type of matter you handle often, anonymised, with the outcome and year.","For example: a signing by power of attorney, a Golden Visa purchase, an inheritance settled before a sale."],
+  20:["Are there clients who have agreed to speak to Vilaow as a reference?","Vilaow asks only about the service, never about the details of the case."],
+  22:["What your fee covers, and what it does not.","For example: title search, contract review, attending the notary, registration at the land registry or cadastre. Say what is billed separately: notary fees, transfer tax, registry fees, translations."],
+  23:["Your fee terms: fixed fee per file, staged payments, or another structure.","For example: part on engagement and the rest on signing. Say whether VAT is included."],
+  28:["Up to three photos of you, your office or your team.","Real photos only. No stock imagery."]}},
+ {sec6:"Recent inspections and what they found",over:{
+  2:["Your specialty in one short line.","For example: “Pre-purchase inspections and legality checks” or “Structural surveys of older stone houses”."],
+  4:["Your years of practice as a civil engineer."],
+  5:["The languages you can report in, strongest first.","Say whether your written reports are available in English."],
+  6:["Where do you carry out on-site inspections? List the region or regions.","Answer for your real coverage. If you genuinely work across more than one region, say so and list each."],
+  8:["Your primary area: where most of your inspections happen."],
+  9:["Areas you cover only by arrangement, for example islands that need a ferry trip or an overnight stay."],
+  11:["Client types: the clients you work with most.","Tap the examples that fit you, or write your own, separated by commas. At least two."],
+  18:["Recent inspections: one or more properties you checked recently.","Property type and area, what you found (for example an unauthorised addition, a structural issue, a missing permit), what it meant for the buyer, and the year."],
+  19:["Inspection 2: a second example, such as a legalisation or a plot buildability check, with the outcome and year."],
+  20:["May Vilaow contact the clients behind these examples for a short reference?"],
+  22:["What your fee covers, and what it does not.","For example: site visit, written report, photos and video, a follow-up call. Say what is extra: legalisation fees, a second visit, specialist tests."],
+  23:["Your quote policy: fixed written quote before the visit, or quoted per case.","Say when payment is due and whether VAT is included."],
+  28:["Up to four photos from your inspections.","Real photos only: sites, buildings you checked, your equipment. No stock imagery."]}},
+ {sec6:"Built projects",over:{
+  2:["Your specialty in one short line.","For example: “Renovation of traditional houses” or “New-build villas from plot to permit”."],
+  4:["Your years of practice as an architect."],
+  5:["The languages you work in with clients, strongest first.","Say whether you can present drawings and design choices in English."],
+  6:["Where do you take on projects? List the region or regions where you design and supervise.","Answer for your real coverage. If you genuinely work across more than one region, say so and list each."],
+  8:["Your primary area: where most of your projects are built."],
+  9:["Areas you cover only by arrangement, for example design-only projects without site supervision."],
+  11:["Client types: the clients you work with most.","Tap the examples that fit you, or write your own, separated by commas. At least two."],
+  18:["Recent projects: one or more projects, from brief to completion.","Type and area, what the client asked for, how long the permit took, the result, and the year."],
+  19:["Project 2: a second built project, ideally for a client from abroad, with the result and year."],
+  20:["May Vilaow contact the clients behind these projects, or link to references you have agreed to share?"],
+  22:["What your fee covers, and what it does not.","For example: concept, permit drawings, permit application, site supervision. Say what is separate: engineering studies, permit fees, 3D visuals."],
+  23:["Your fee terms: fixed fee, percentage of construction cost, or staged by design phase.","Say when each payment is due and whether VAT is included."],
+  28:["Up to four photos of built projects.","Real photos only, ideally before and after. Renders are not presented as built work. No stock imagery."]}},
+ {sec6:"Recent builds and renovations",over:{
+  2:["Your specialty in one short line.","For example: “Full renovations of holiday homes” or “Stone house restoration and new builds”."],
+  4:["Your years of experience running building works."],
+  5:["The languages you can update clients in, strongest first.","Say who in your team speaks with owners abroad."],
+  6:["Where does your crew work? List the region or regions.","Answer for your real coverage. If you genuinely work across more than one region, say so and list each."],
+  8:["Your primary area: where most of your sites are."],
+  9:["Areas you cover only by arrangement, for example islands where crew and materials must travel."],
+  11:["Client types: the clients you work with most.","Tap the examples that fit you, or write your own, separated by commas. At least two."],
+  18:["Recent jobs: one or more recent renovations or builds.","Scope and area, planned and actual duration, whether it stayed on budget, whether the owner was abroad, and the year."],
+  19:["Job 2: a second recent job, with its outcome and year."],
+  20:["May Vilaow contact the owners behind these jobs for a short reference?"],
+  22:["What your price covers, and what it does not.","For example: labour, materials, waste removal, final cleaning. Say what is separate: permits, design, special materials, VAT."],
+  23:["Your quote and payment policy: fixed written quote, payments against milestones, or another structure.","Say how changes to the scope are priced and approved."],
+  25:["Your response commitment.","Vilaow tells clients that you will contact them within one business day of an introduction."],
+  28:["Up to four photos of your work.","Real photos only, ideally before and after. No stock imagery."]}},
+ {sec6:"Properties you manage",over:{
+  2:["Your specialty in one short line.","For example: “Holiday rental management” or “Year-round care for absent owners”."],
+  4:["Your years managing properties."],
+  5:["The languages you work in with owners and guests, strongest first."],
+  6:["Where are the properties you manage? List the region or regions.","Only areas where you or your team can reach a property quickly."],
+  8:["Your primary area: where most of the properties you manage are."],
+  9:["Areas you cover only by arrangement, for example a property beyond your usual response distance."],
+  11:["Client types: the clients you work with most.","Tap the examples that fit you, or write your own, separated by commas. At least two."],
+  18:["Properties you manage: one or more properties you manage now or managed recently.","Type and area, how long you have managed it, what you handle, and a result (for example occupancy, guest rating, a problem solved). No owner names."],
+  19:["Property 2: a time you solved a problem for an owner who was abroad, with the outcome and year.","For example: a leak, a last-minute cancellation, a broken pool pump."],
+  20:["May Vilaow contact the owners of these properties for a short reference?"],
+  22:["What your fee covers, and what it does not.","For example: guest communication, check-in, cleaning, linens, maintenance visits, monthly reports. Say what is extra: repairs, platform commissions, consumables."],
+  23:["Your contract terms: notice period, how rental income reaches the owner, and how often you report."],
+  25:["Your response commitment.","Vilaow tells clients that you will contact them within one business day of an introduction."],
+  28:["Up to four photos of properties you manage.","Real photos only, with the owners’ permission. No stock imagery."]}},
+ {sec6:"Typical cases, anonymised",over:{
+  2:["Your specialty in one short line.","For example: “Taxes for non-resident property owners” or “Golden Visa and rental income”."],
+  4:["Your years of practice as a tax advisor."],
+  5:["The languages you can explain tax matters in, strongest first."],
+  6:["Where do you serve clients? List the region or regions where you meet clients in person.","Tax work is often done remotely. Say whether you also serve clients anywhere in Greece online."],
+  7:["Within each region, the towns where you meet clients in person, in order of importance.","List only places you really cover. The profile displays sub-areas as a plain row under the office line; when the office already sits inside the region, the region name is not repeated. A list of disconnected places you do not actually serve cannot be published."],
+  8:["Your primary area: where your office and most of your clients are."],
+  9:["Areas you cover only by arrangement, for example in-person meetings outside your city."],
+  11:["Client types: the clients you work with most.","Tap the examples that fit you, or write your own, separated by commas. At least two."],
+  14:["Your licence number from the Economic Chamber of Greece (OEE), and its class.","Vilaow re-checks it with the chamber before the badge goes live."],
+  18:["Client cases: one or more typical client situations you handled, without names.","The client’s situation (for example tax residence abroad, rental income, Golden Visa), what you set up, the outcome, and the year. Leave out anything confidential."],
+  19:["Case 2: another common situation you handle, anonymised, with the outcome and year.","For example: overdue filings brought up to date, double-taxation relief, a purchase through a company."],
+  20:["Are there clients who have agreed to speak to Vilaow as a reference?","Vilaow asks only about the service, never about the client’s finances."],
+  22:["What your fee covers, and what it does not.","For example: AFM, TAXISnet access, annual tax return, ENFIA, rental income declarations. Say what is billed separately."],
+  23:["Your fee terms: fixed fee per service, annual fee, or another structure.","Say when payment is due and whether VAT is included."],
+  28:["Up to three photos of you, your office or your team.","Real photos only. No stock imagery."]}}
+],
+el:[
+ {sec6:"Πρόσφατες αγορές που χειριστήκατε",over:{
+  2:["Η ειδικότητά σας σε μια σύντομη γραμμή.","Για παράδειγμα: «Εξοχικά και βίλες στα Χανιά» ή «Διαμερίσματα και επενδυτικά ακίνητα στην Αθήνα»."],
+  4:["Τα χρόνια εμπειρίας σας ως κτηματομεσίτης."],
+  5:["Οι γλώσσες στις οποίες εργάζεστε με αγοραστές, από την πιο δυνατή πρώτα.","Αναφέρετε μόνο γλώσσες που μπορείτε να χρησιμοποιήσετε σε επισκέψεις και διαπραγμάτευση, όχι μόνο σε email."],
+  6:["Πού πουλάτε πραγματικά; Αναφέρετε την περιφέρεια ή τις περιφέρειες όπου γνωρίζετε την αγορά και κάνετε επισκέψεις.","Απαντήστε για την πραγματική σας κάλυψη. Αν εργάζεστε όντως σε περισσότερες από μία περιφέρειες, πείτε το και αναφέρετε καθεμία."],
+  8:["Η κύρια περιοχή σας: εκεί όπου γνωρίζετε καλύτερα την αγορά και κάνετε τις περισσότερες πωλήσεις."],
+  9:["Περιοχές που καλύπτετε μόνο κατόπιν συνεννόησης, για παράδειγμα μέσω συνεργάτη μεσίτη."],
+  11:["Τύποι πελατών: οι πελάτες με τους οποίους συνεργάζεστε περισσότερο.","Πατήστε τα παραδείγματα που σας ταιριάζουν ή γράψτε τα δικά σας, χωρισμένα με κόμμα. Τουλάχιστον δύο."],
+  14:["Ο αριθμός εγγραφής σας στο Μητρώο Μεσιτών Αστικών Συμβάσεων (ΓΕΜΗ).","Η Vilaow τον επανελέγχει στο μητρώο πριν ενεργοποιηθεί το σήμα."],
+  18:["Πρόσφατες αγορές: ένα ή περισσότερα ακίνητα που βοηθήσατε πρόσφατα έναν αγοραστή να βρει και να αγοράσει.","Περιοχή και τύπος ακινήτου, τι αναζητούσε ο αγοραστής, πώς το βρήκατε, το αποτέλεσμα (τιμή που συμφωνήθηκε, χρόνος έως το συμβόλαιο) και το έτος."],
+  19:["Αγορά 2: μια δεύτερη πρόσφατη αγορά, ιδανικά για αγοραστή από το εξωτερικό, με το αποτέλεσμα και το έτος."],
+  20:["Μπορεί η Vilaow να επικοινωνήσει με τους αγοραστές αυτών των παραδειγμάτων για μια σύντομη σύσταση;"],
+  22:["Τι καλύπτει η αμοιβή σας και τι όχι.","Για παράδειγμα: αν περιλαμβάνεται ΦΠΑ και ποιος πληρώνει την αμοιβή: ο αγοραστής, ο πωλητής ή και οι δύο."],
+  23:["Πότε και πώς καταβάλλεται η αμοιβή σας.","Για παράδειγμα: με την υπογραφή του οριστικού συμβολαίου στον συμβολαιογράφο, με τιμολόγιο."],
+  28:["Έως τέσσερις φωτογραφίες ακινήτων που έχετε πουλήσει ή των περιοχών που καλύπτετε.","Μόνο πραγματικές φωτογραφίες, με την άδεια των ιδιοκτητών. Όχι stock εικόνες."]}},
+ {sec6:"Τυπικές υποθέσεις, ανωνυμοποιημένες",over:{
+  2:["Η ειδικότητά σας σε μια σύντομη γραμμή.","Για παράδειγμα: «Αγορές ακινήτων για αλλοδαπούς αγοραστές» ή «Ακίνητα, κληρονομικά και Golden Visa»."],
+  4:["Τα χρόνια άσκησης του επαγγέλματος του δικηγόρου."],
+  5:["Οι γλώσσες στις οποίες μπορείτε να συμβουλεύετε και να εξηγείτε συμβόλαια, από την πιο δυνατή πρώτα.","Τα συμβόλαια υπογράφονται στα ελληνικά. Αναφέρετε αν παρέχετε γραπτές μεταφράσεις ή περιλήψεις."],
+  6:["Πού χειρίζεστε μεταβιβάσεις ακινήτων; Αναφέρετε την περιφέρεια ή τις περιφέρειες.","Αναφέρετε πού παρίστασθε αυτοπροσώπως σε συμβολαιογράφους και υποθηκοφυλακεία/κτηματολόγια, και αν χειρίζεστε υποθέσεις και αλλού στην Ελλάδα εξ αποστάσεως."],
+  7:["Μέσα σε κάθε περιφέρεια, οι πόλεις ή περιοχές όπου χειρίζεστε συχνότερα υποθέσεις, κατά σειρά σημαντικότητας.","Αναφέρετε μόνο μέρη που καλύπτετε πραγματικά. Το προφίλ εμφανίζει τις υπο-περιοχές ως απλή γραμμή κάτω από τη γραμμή του γραφείου· όταν το γραφείο βρίσκεται ήδη μέσα στην περιφέρεια, το όνομα της περιφέρειας δεν επαναλαμβάνεται. Μια λίστα ασύνδετων περιοχών που δεν εξυπηρετείτε πραγματικά δεν μπορεί να δημοσιευθεί."],
+  8:["Η κύρια περιοχή σας: εκεί όπου βρίσκονται οι περισσότερες υποθέσεις ακινήτων σας."],
+  9:["Περιοχές που καλύπτετε μόνο κατόπιν συνεννόησης, για παράδειγμα μέσω συνεργάτη δικηγόρου."],
+  11:["Τύποι πελατών: οι πελάτες με τους οποίους συνεργάζεστε περισσότερο.","Πατήστε τα παραδείγματα που σας ταιριάζουν ή γράψτε τα δικά σας, χωρισμένα με κόμμα. Τουλάχιστον δύο."],
+  18:["Πρόσφατες υποθέσεις: μία ή περισσότερες υποθέσεις ακινήτων που χειριστήκατε, χωρίς ονόματα.","Τι ελέγξατε, τι βρήκατε (για παράδειγμα κενό στους τίτλους, αδήλωτη προσθήκη, οφειλή επί του ακινήτου), πώς επιλύθηκε και το έτος. Παραλείψτε οτιδήποτε εμπιστευτικό."],
+  19:["Υπόθεση 2: ένα άλλο είδος υπόθεσης που χειρίζεστε συχνά, ανωνυμοποιημένο, με το αποτέλεσμα και το έτος.","Για παράδειγμα: υπογραφή με πληρεξούσιο, αγορά για Golden Visa, τακτοποίηση κληρονομιάς πριν από πώληση."],
+  20:["Υπάρχουν πελάτες που έχουν δεχτεί να μιλήσουν στη Vilaow ως σύσταση;","Η Vilaow ρωτά μόνο για την εξυπηρέτηση, ποτέ για τις λεπτομέρειες της υπόθεσης."],
+  22:["Τι καλύπτει η αμοιβή σας και τι όχι.","Για παράδειγμα: έλεγχος τίτλων, έλεγχος συμβολαίου, παράσταση στον συμβολαιογράφο, μεταγραφή στο υποθηκοφυλακείο ή κτηματολόγιο. Αναφέρετε τι χρεώνεται ξεχωριστά: αμοιβή συμβολαιογράφου, φόρος μεταβίβασης, τέλη μεταγραφής, μεταφράσεις."],
+  23:["Οι όροι αμοιβής σας: σταθερή αμοιβή ανά υπόθεση, σε δόσεις ή άλλη δομή.","Για παράδειγμα: ένα μέρος με την ανάθεση και το υπόλοιπο στην υπογραφή. Αναφέρετε αν περιλαμβάνεται ΦΠΑ."],
+  28:["Έως τρεις φωτογραφίες σας, του γραφείου ή της ομάδας σας.","Μόνο πραγματικές φωτογραφίες. Όχι stock εικόνες."]}},
+ {sec6:"Πρόσφατες αυτοψίες και τα ευρήματά τους",over:{
+  2:["Η ειδικότητά σας σε μια σύντομη γραμμή.","Για παράδειγμα: «Έλεγχοι πριν την αγορά και έλεγχοι νομιμότητας» ή «Στατικοί έλεγχοι παλιών πέτρινων σπιτιών»."],
+  4:["Τα χρόνια άσκησης του επαγγέλματος του πολιτικού μηχανικού."],
+  5:["Οι γλώσσες στις οποίες μπορείτε να συντάσσετε εκθέσεις, από την πιο δυνατή πρώτα.","Αναφέρετε αν οι γραπτές εκθέσεις σας είναι διαθέσιμες στα αγγλικά."],
+  6:["Πού κάνετε αυτοψίες επί τόπου; Αναφέρετε την περιφέρεια ή τις περιφέρειες.","Απαντήστε για την πραγματική σας κάλυψη. Αν εργάζεστε όντως σε περισσότερες από μία περιφέρειες, πείτε το και αναφέρετε καθεμία."],
+  8:["Η κύρια περιοχή σας: εκεί όπου γίνονται οι περισσότερες αυτοψίες σας."],
+  9:["Περιοχές που καλύπτετε μόνο κατόπιν συνεννόησης, για παράδειγμα νησιά που απαιτούν ταξίδι με πλοίο ή διανυκτέρευση."],
+  11:["Τύποι πελατών: οι πελάτες με τους οποίους συνεργάζεστε περισσότερο.","Πατήστε τα παραδείγματα που σας ταιριάζουν ή γράψτε τα δικά σας, χωρισμένα με κόμμα. Τουλάχιστον δύο."],
+  18:["Πρόσφατες αυτοψίες: ένα ή περισσότερα ακίνητα που ελέγξατε πρόσφατα.","Τύπος ακινήτου και περιοχή, τι βρήκατε (για παράδειγμα αυθαίρετη προσθήκη, στατικό πρόβλημα, έλλειψη άδειας), τι σήμαινε για τον αγοραστή και το έτος."],
+  19:["Αυτοψία 2: ένα δεύτερο παράδειγμα, όπως τακτοποίηση αυθαιρέτου ή έλεγχος δομησιμότητας οικοπέδου, με το αποτέλεσμα και το έτος."],
+  20:["Μπορεί η Vilaow να επικοινωνήσει με τους πελάτες αυτών των παραδειγμάτων για μια σύντομη σύσταση;"],
+  22:["Τι καλύπτει η αμοιβή σας και τι όχι.","Για παράδειγμα: επίσκεψη στο ακίνητο, γραπτή έκθεση, φωτογραφίες και βίντεο, μια επόμενη κλήση. Αναφέρετε τι χρεώνεται επιπλέον: παράβολα τακτοποίησης, δεύτερη επίσκεψη, ειδικές δοκιμές."],
+  23:["Η πολιτική προσφορών σας: σταθερή γραπτή προσφορά πριν την επίσκεψη ή τιμή ανά περίπτωση.","Αναφέρετε πότε γίνεται η πληρωμή και αν περιλαμβάνεται ΦΠΑ."],
+  28:["Έως τέσσερις φωτογραφίες από τις αυτοψίες σας.","Μόνο πραγματικές φωτογραφίες: ακίνητα, κτίρια που ελέγξατε, ο εξοπλισμός σας. Όχι stock εικόνες."]}},
+ {sec6:"Ολοκληρωμένα έργα",over:{
+  2:["Η ειδικότητά σας σε μια σύντομη γραμμή.","Για παράδειγμα: «Ανακαίνιση παραδοσιακών σπιτιών» ή «Νέες βίλες από το οικόπεδο έως την άδεια»."],
+  4:["Τα χρόνια άσκησης του επαγγέλματος του αρχιτέκτονα."],
+  5:["Οι γλώσσες στις οποίες εργάζεστε με πελάτες, από την πιο δυνατή πρώτα.","Αναφέρετε αν μπορείτε να παρουσιάσετε σχέδια και επιλογές σχεδιασμού στα αγγλικά."],
+  6:["Πού αναλαμβάνετε έργα; Αναφέρετε την περιφέρεια ή τις περιφέρειες όπου σχεδιάζετε και επιβλέπετε.","Απαντήστε για την πραγματική σας κάλυψη. Αν εργάζεστε όντως σε περισσότερες από μία περιφέρειες, πείτε το και αναφέρετε καθεμία."],
+  8:["Η κύρια περιοχή σας: εκεί όπου χτίζονται τα περισσότερα έργα σας."],
+  9:["Περιοχές που καλύπτετε μόνο κατόπιν συνεννόησης, για παράδειγμα έργα μόνο σχεδιασμού χωρίς επίβλεψη."],
+  11:["Τύποι πελατών: οι πελάτες με τους οποίους συνεργάζεστε περισσότερο.","Πατήστε τα παραδείγματα που σας ταιριάζουν ή γράψτε τα δικά σας, χωρισμένα με κόμμα. Τουλάχιστον δύο."],
+  18:["Πρόσφατα έργα: ένα ή περισσότερα έργα, από το αρχικό αίτημα έως την ολοκλήρωση.","Τύπος και περιοχή, τι ζήτησε ο πελάτης, πόσο χρόνο πήρε η άδεια, το αποτέλεσμα και το έτος."],
+  19:["Έργο 2: ένα δεύτερο ολοκληρωμένο έργο, ιδανικά για πελάτη από το εξωτερικό, με το αποτέλεσμα και το έτος."],
+  20:["Μπορεί η Vilaow να επικοινωνήσει με τους πελάτες αυτών των έργων ή να συνδέσει συστάσεις που έχετε συμφωνήσει να μοιραστείτε;"],
+  22:["Τι καλύπτει η αμοιβή σας και τι όχι.","Για παράδειγμα: προσχέδιο, σχέδια άδειας, υποβολή άδειας, επίβλεψη. Αναφέρετε τι είναι ξεχωριστό: μελέτες μηχανικών, τέλη άδειας, τρισδιάστατες απεικονίσεις."],
+  23:["Οι όροι αμοιβής σας: σταθερή αμοιβή, ποσοστό επί του κόστους κατασκευής ή δόσεις ανά φάση μελέτης.","Αναφέρετε πότε καταβάλλεται κάθε δόση και αν περιλαμβάνεται ΦΠΑ."],
+  28:["Έως τέσσερις φωτογραφίες ολοκληρωμένων έργων.","Μόνο πραγματικές φωτογραφίες, ιδανικά πριν και μετά. Οι απεικονίσεις (renders) δεν παρουσιάζονται ως ολοκληρωμένο έργο. Όχι stock εικόνες."]}},
+ {sec6:"Πρόσφατες κατασκευές και ανακαινίσεις",over:{
+  2:["Η ειδικότητά σας σε μια σύντομη γραμμή.","Για παράδειγμα: «Ολικές ανακαινίσεις εξοχικών» ή «Αποκατάσταση πέτρινων σπιτιών και νέες κατασκευές»."],
+  4:["Τα χρόνια εμπειρίας σας στην εκτέλεση οικοδομικών έργων."],
+  5:["Οι γλώσσες στις οποίες μπορείτε να ενημερώνετε πελάτες, από την πιο δυνατή πρώτα.","Αναφέρετε ποιος στην ομάδα σας μιλά με ιδιοκτήτες στο εξωτερικό."],
+  6:["Πού εργάζεται το συνεργείο σας; Αναφέρετε την περιφέρεια ή τις περιφέρειες.","Απαντήστε για την πραγματική σας κάλυψη. Αν εργάζεστε όντως σε περισσότερες από μία περιφέρειες, πείτε το και αναφέρετε καθεμία."],
+  8:["Η κύρια περιοχή σας: εκεί όπου βρίσκονται τα περισσότερα εργοτάξιά σας."],
+  9:["Περιοχές που καλύπτετε μόνο κατόπιν συνεννόησης, για παράδειγμα νησιά όπου πρέπει να μεταφερθούν συνεργείο και υλικά."],
+  11:["Τύποι πελατών: οι πελάτες με τους οποίους συνεργάζεστε περισσότερο.","Πατήστε τα παραδείγματα που σας ταιριάζουν ή γράψτε τα δικά σας, χωρισμένα με κόμμα. Τουλάχιστον δύο."],
+  18:["Πρόσφατα έργα: μία ή περισσότερες πρόσφατες ανακαινίσεις ή κατασκευές.","Εύρος εργασιών και περιοχή, προγραμματισμένη και πραγματική διάρκεια, αν έμεινε εντός προϋπολογισμού, αν ο ιδιοκτήτης ήταν στο εξωτερικό και το έτος."],
+  19:["Έργο 2: ένα δεύτερο πρόσφατο έργο, με το αποτέλεσμα και το έτος."],
+  20:["Μπορεί η Vilaow να επικοινωνήσει με τους ιδιοκτήτες αυτών των έργων για μια σύντομη σύσταση;"],
+  22:["Τι καλύπτει η τιμή σας και τι όχι.","Για παράδειγμα: εργατικά, υλικά, απομάκρυνση μπάζων, τελικός καθαρισμός. Αναφέρετε τι είναι ξεχωριστό: άδειες, μελέτη, ειδικά υλικά, ΦΠΑ."],
+  23:["Η πολιτική προσφορών και πληρωμών σας: σταθερή γραπτή προσφορά, πληρωμές με ορόσημα ή άλλη δομή.","Αναφέρετε πώς τιμολογούνται και εγκρίνονται οι αλλαγές στο εύρος εργασιών."],
+  25:["Η δέσμευσή σας για χρόνο απάντησης.","Η Vilaow λέει στους πελάτες ότι θα επικοινωνήσετε μαζί τους εντός μιας εργάσιμης ημέρας από τη σύσταση."],
+  28:["Έως τέσσερις φωτογραφίες της δουλειάς σας.","Μόνο πραγματικές φωτογραφίες, ιδανικά πριν και μετά. Όχι stock εικόνες."]}},
+ {sec6:"Ακίνητα που διαχειρίζεστε",over:{
+  2:["Η ειδικότητά σας σε μια σύντομη γραμμή.","Για παράδειγμα: «Διαχείριση τουριστικών ενοικιάσεων» ή «Φροντίδα όλο τον χρόνο για απόντες ιδιοκτήτες»."],
+  4:["Τα χρόνια εμπειρίας σας στη διαχείριση ακινήτων."],
+  5:["Οι γλώσσες στις οποίες εργάζεστε με ιδιοκτήτες και επισκέπτες, από την πιο δυνατή πρώτα."],
+  6:["Πού βρίσκονται τα ακίνητα που διαχειρίζεστε; Αναφέρετε την περιφέρεια ή τις περιφέρειες.","Μόνο περιοχές όπου εσείς ή η ομάδα σας μπορείτε να φτάσετε γρήγορα σε ένα ακίνητο."],
+  8:["Η κύρια περιοχή σας: εκεί όπου βρίσκονται τα περισσότερα ακίνητα που διαχειρίζεστε."],
+  9:["Περιοχές που καλύπτετε μόνο κατόπιν συνεννόησης, για παράδειγμα ακίνητο πέρα από τη συνηθισμένη απόσταση ανταπόκρισής σας."],
+  11:["Τύποι πελατών: οι πελάτες με τους οποίους συνεργάζεστε περισσότερο.","Πατήστε τα παραδείγματα που σας ταιριάζουν ή γράψτε τα δικά σας, χωρισμένα με κόμμα. Τουλάχιστον δύο."],
+  18:["Ακίνητα που διαχειρίζεστε: ένα ή περισσότερα ακίνητα που διαχειρίζεστε τώρα ή διαχειριστήκατε πρόσφατα.","Τύπος και περιοχή, πόσο καιρό το διαχειρίζεστε, τι αναλαμβάνετε και ένα αποτέλεσμα (για παράδειγμα πληρότητα, βαθμολογία επισκεπτών, πρόβλημα που λύθηκε). Χωρίς ονόματα ιδιοκτητών."],
+  19:["Ακίνητο 2: μια φορά που λύσατε πρόβλημα για ιδιοκτήτη που ήταν στο εξωτερικό, με το αποτέλεσμα και το έτος.","Για παράδειγμα: διαρροή νερού, ακύρωση της τελευταίας στιγμής, χαλασμένη αντλία πισίνας."],
+  20:["Μπορεί η Vilaow να επικοινωνήσει με τους ιδιοκτήτες αυτών των ακινήτων για μια σύντομη σύσταση;"],
+  22:["Τι καλύπτει η αμοιβή σας και τι όχι.","Για παράδειγμα: επικοινωνία με επισκέπτες, check-in, καθαρισμός, λευκά είδη, επισκέψεις συντήρησης, μηνιαίες αναφορές. Αναφέρετε τι χρεώνεται επιπλέον: επισκευές, προμήθειες πλατφορμών, αναλώσιμα."],
+  23:["Οι όροι της σύμβασής σας: χρόνος προειδοποίησης για λύση, πώς φτάνουν τα έσοδα στον ιδιοκτήτη και πόσο συχνά αναφέρετε."],
+  25:["Η δέσμευσή σας για χρόνο απάντησης.","Η Vilaow λέει στους πελάτες ότι θα επικοινωνήσετε μαζί τους εντός μιας εργάσιμης ημέρας από τη σύσταση."],
+  28:["Έως τέσσερις φωτογραφίες ακινήτων που διαχειρίζεστε.","Μόνο πραγματικές φωτογραφίες, με την άδεια των ιδιοκτητών. Όχι stock εικόνες."]}},
+ {sec6:"Τυπικές υποθέσεις, ανωνυμοποιημένες",over:{
+  2:["Η ειδικότητά σας σε μια σύντομη γραμμή.","Για παράδειγμα: «Φορολογία ιδιοκτητών ακινήτων μη κατοίκων» ή «Golden Visa και εισόδημα από ενοίκια»."],
+  4:["Τα χρόνια άσκησης του επαγγέλματος του φοροτεχνικού."],
+  5:["Οι γλώσσες στις οποίες μπορείτε να εξηγείτε φορολογικά θέματα, από την πιο δυνατή πρώτα."],
+  6:["Πού εξυπηρετείτε πελάτες; Αναφέρετε την περιφέρεια ή τις περιφέρειες όπου συναντάτε πελάτες αυτοπροσώπως.","Η φορολογική δουλειά γίνεται συχνά εξ αποστάσεως. Αναφέρετε αν εξυπηρετείτε και πελάτες σε όλη την Ελλάδα διαδικτυακά."],
+  7:["Μέσα σε κάθε περιφέρεια, οι πόλεις όπου συναντάτε πελάτες αυτοπροσώπως, κατά σειρά σημαντικότητας.","Αναφέρετε μόνο μέρη που καλύπτετε πραγματικά. Το προφίλ εμφανίζει τις υπο-περιοχές ως απλή γραμμή κάτω από τη γραμμή του γραφείου· όταν το γραφείο βρίσκεται ήδη μέσα στην περιφέρεια, το όνομα της περιφέρειας δεν επαναλαμβάνεται. Μια λίστα ασύνδετων περιοχών που δεν εξυπηρετείτε πραγματικά δεν μπορεί να δημοσιευθεί."],
+  8:["Η κύρια περιοχή σας: εκεί όπου βρίσκονται το γραφείο σας και οι περισσότεροι πελάτες σας."],
+  9:["Περιοχές που καλύπτετε μόνο κατόπιν συνεννόησης, για παράδειγμα συναντήσεις εκτός της πόλης σας."],
+  11:["Τύποι πελατών: οι πελάτες με τους οποίους συνεργάζεστε περισσότερο.","Πατήστε τα παραδείγματα που σας ταιριάζουν ή γράψτε τα δικά σας, χωρισμένα με κόμμα. Τουλάχιστον δύο."],
+  14:["Ο αριθμός άδειάς σας από το Οικονομικό Επιμελητήριο Ελλάδας (ΟΕΕ) και η τάξη της.","Η Vilaow τον επανελέγχει με το Επιμελητήριο πριν ενεργοποιηθεί το σήμα."],
+  18:["Περιπτώσεις πελατών: μία ή περισσότερες τυπικές περιπτώσεις πελατών που χειριστήκατε, χωρίς ονόματα.","Η κατάσταση του πελάτη (για παράδειγμα φορολογική κατοικία στο εξωτερικό, εισόδημα από ενοίκια, Golden Visa), τι οργανώσατε, το αποτέλεσμα και το έτος. Παραλείψτε οτιδήποτε εμπιστευτικό."],
+  19:["Υπόθεση 2: μια άλλη συνηθισμένη περίπτωση που χειρίζεστε, ανωνυμοποιημένη, με το αποτέλεσμα και το έτος.","Για παράδειγμα: τακτοποίηση εκκρεμών δηλώσεων, απαλλαγή από διπλή φορολογία, αγορά μέσω εταιρείας."],
+  20:["Υπάρχουν πελάτες που έχουν δεχτεί να μιλήσουν στη Vilaow ως σύσταση;","Η Vilaow ρωτά μόνο για την εξυπηρέτηση, ποτέ για τα οικονομικά του πελάτη."],
+  22:["Τι καλύπτει η αμοιβή σας και τι όχι.","Για παράδειγμα: ΑΦΜ, πρόσβαση στο TAXISnet, ετήσια φορολογική δήλωση, ΕΝΦΙΑ, δηλώσεις μισθωμάτων. Αναφέρετε τι χρεώνεται ξεχωριστά."],
+  23:["Οι όροι αμοιβής σας: σταθερή αμοιβή ανά υπηρεσία, ετήσια αμοιβή ή άλλη δομή.","Αναφέρετε πότε γίνεται η πληρωμή και αν περιλαμβάνεται ΦΠΑ."],
+  28:["Έως τρεις φωτογραφίες σας, του γραφείου ή της ομάδας σας.","Μόνο πραγματικές φωτογραφίες. Όχι stock εικόνες."]}}
+]};
+['en','el'].forEach(l=>X[l].forEach((x,i)=>{const pr=D[l].profs[i]; pr.sec6=x.sec6; Object.assign(pr.over,x.over);}));
+D.en.landing.tailP="Almost every question is worded for the profession: the specialty and service-area questions, who the professional is best for, the education and professional qualifications of lawyers, engineers, architects and tax advisors (and optional courses or certifications for the other professions), the verification evidence (the real estate agents’ registry, the bar association for lawyers, the Technical Chamber of Greece for engineers and architects, the Economic Chamber of Greece for tax advisors, references and site visits for contractors and property managers), the track record (anonymised cases for lawyers and tax advisors, inspections for engineers, built projects for architects and contractors, managed properties for property managers), the fee terms, the sample first-call questions and the photos. A lawyer’s questions are useless to a contractor; the questionnaires keep them apart.";
+D.el.landing.tailP="Σχεδόν κάθε ερώτηση είναι διατυπωμένη για το συγκεκριμένο επάγγελμα: η ειδικότητα και η περιοχή εξυπηρέτησης, σε ποιον ταιριάζει ο επαγγελματίας, οι σπουδές και τα επαγγελματικά προσόντα δικηγόρων, μηχανικών, αρχιτεκτόνων και φοροτεχνικών (και προαιρετικά σεμινάρια ή πιστοποιήσεις για τα υπόλοιπα επαγγέλματα), τα στοιχεία επαλήθευσης (Μητρώο Μεσιτών, δικηγορικός σύλλογος για δικηγόρους, Τεχνικό Επιμελητήριο Ελλάδος για μηχανικούς και αρχιτέκτονες, Οικονομικό Επιμελητήριο Ελλάδας για φοροτεχνικούς, συστάσεις και επισκέψεις εργοταξίου για εργολάβους και διαχειριστές ακινήτων), τα παραδείγματα δουλειάς (ανωνυμοποιημένες υποθέσεις για δικηγόρους και φοροτεχνικούς, αυτοψίες για μηχανικούς, ολοκληρωμένα έργα για αρχιτέκτονες και εργολάβους, ακίνητα υπό διαχείριση για διαχειριστές), οι όροι αμοιβής, τα δείγματα ερωτήσεων πρώτης επικοινωνίας και οι φωτογραφίες. Οι ερωτήσεις ενός δικηγόρου είναι άχρηστες για έναν εργολάβο· τα ερωτηματολόγια τις κρατούν ξεχωριστές.";
+
+/* ---------- SERVICE AREAS (same list as the site) ---------- */
+const AREAS=[
+ {id:'ath',en:'Athens',el:'Αθήνα',subs:[['ath-central','Central Athens','Κέντρο Αθήνας'],['ath-north','North Athens','Βόρεια Αθήνα'],['ath-riviera','Athens Riviera','Αθηναϊκή Ριβιέρα'],['ath-east','East Attica','Ανατολική Αττική'],['ath-piraeus','Piraeus','Πειραιάς']]},
+ {id:'thes',en:'Thessaloniki',el:'Θεσσαλονίκη',subs:[['thes-city','Thessaloniki','Θεσσαλονίκη'],['thes-halk','Halkidiki','Χαλκιδική']]},
+ {id:'crete',en:'Crete',el:'Κρήτη',subs:[['cr-chania','Chania','Χανιά'],['cr-rethymno','Rethymno','Ρέθυμνο'],['cr-heraklion','Heraklion','Ηράκλειο'],['cr-agnik','Agios Nikolaos & Elounda','Άγιος Νικόλαος & Ελούντα'],['cr-sitia','Sitia & East Crete','Σητεία & Ανατολική Κρήτη']]},
+ {id:'aeg',en:'Aegean Islands',el:'Νησιά Αιγαίου',subs:[['aeg-paros','Paros','Πάρος'],['aeg-naxos','Naxos','Νάξος'],['aeg-milos','Milos','Μήλος'],['aeg-rhodes','Rhodes','Ρόδος']]},
+ {id:'ion',en:'Ionian Islands',el:'Ιόνια Νησιά',subs:[['ion-lefkada','Lefkada','Λευκάδα'],['ion-corfu','Corfu','Κέρκυρα'],['ion-kefalonia','Kefalonia','Κεφαλονιά'],['ion-zakynthos','Zakynthos','Ζάκυνθος']]}];
+const SUBNAME={}; AREAS.forEach(r=>r.subs.forEach(x=>SUBNAME[x[0]]={en:x[1],el:x[2],r}));
+const selAreas=v=>(v||'').split(',').filter(id=>SUBNAME[id]||(id.startsWith('x:')&&id.length>2));
+const areaName=(id,l)=>id.startsWith('x:')?id.slice(2):SUBNAME[id][l||S.lang];
+const OTHER={en:{lbl:'Another area not listed above?',ph:'Type the area, e.g. Kalamata',add:'Add',remove:'Remove',title:'Other areas'},
+ el:{lbl:'Άλλη περιοχή που δεν υπάρχει παραπάνω;',ph:'Γράψτε την περιοχή, π.χ. Καλαμάτα',add:'Προσθήκη',remove:'Αφαίρεση',title:'Άλλες περιοχές'}};
+const areasText=v=>{const ids=selAreas(v); const xs2=ids.filter(i=>i.startsWith('x:')).map(i=>i.slice(2)); return AREAS.map(r=>{const xs=r.subs.filter(x=>ids.includes(x[0])).map(x=>S.lang==='en'?x[1]:x[2]); return xs.length?`${r[S.lang]}: ${xs.join(', ')}`:''}).concat(xs2.length?[`${OTHER[S.lang].title}: ${xs2.join(', ')}`]:[]).filter(Boolean).join('\n');};
+const AREA_Q={
+ en:{hint:'Select every area where you provide services. Your single office location stays in question 3.',choose:'Choose one…',pickFirst:'Select your areas above first.',
+  primaryHint:'Choose one of the areas you selected above.',
+  q6:['Where do you actually sell? Select every area where you know the market and arrange viewings.','Where do you handle property transactions? Select every area.','Where do you carry out on-site inspections? Select every area.','Where do you take on projects? Select every area where you design and supervise.','Where does your crew work? Select every area.','Where are the properties you manage? Select every area.','Where do you meet clients in person? Select every area.'],
+  extra:{1:'Include where you attend notaries and land registries in person. If you also handle files elsewhere in Greece remotely, say so in the next questions.',5:'Only areas where you or your team can reach a property quickly.',6:'Tax work is often done remotely. If you also serve clients anywhere in Greece online, say so under “by arrangement”.'}},
+ el:{hint:'Επιλέξτε κάθε περιοχή όπου παρέχετε υπηρεσίες. Η μία έδρα του γραφείου σας παραμένει στην ερώτηση 3.',choose:'Επιλέξτε μία…',pickFirst:'Επιλέξτε πρώτα τις περιοχές σας παραπάνω.',
+  primaryHint:'Επιλέξτε μία από τις περιοχές που σημειώσατε παραπάνω.',
+  q6:['Πού πουλάτε πραγματικά; Επιλέξτε κάθε περιοχή όπου γνωρίζετε την αγορά και κάνετε επισκέψεις.','Πού χειρίζεστε μεταβιβάσεις ακινήτων; Επιλέξτε κάθε περιοχή.','Πού κάνετε αυτοψίες επί τόπου; Επιλέξτε κάθε περιοχή.','Πού αναλαμβάνετε έργα; Επιλέξτε κάθε περιοχή όπου σχεδιάζετε και επιβλέπετε.','Πού εργάζεται το συνεργείο σας; Επιλέξτε κάθε περιοχή.','Πού βρίσκονται τα ακίνητα που διαχειρίζεστε; Επιλέξτε κάθε περιοχή.','Πού συναντάτε πελάτες αυτοπροσώπως; Επιλέξτε κάθε περιοχή.'],
+  extra:{1:'Συμπεριλάβετε περιοχές όπου παρίστασθε αυτοπροσώπως σε συμβολαιογράφους και υποθηκοφυλακεία. Αν χειρίζεστε υποθέσεις και αλλού στην Ελλάδα εξ αποστάσεως, αναφέρετέ το στις επόμενες ερωτήσεις.',5:'Μόνο περιοχές όπου εσείς ή η ομάδα σας μπορείτε να φτάσετε γρήγορα σε ένα ακίνητο.',6:'Η φορολογική δουλειά γίνεται συχνά εξ αποστάσεως. Αν εξυπηρετείτε και πελάτες σε όλη την Ελλάδα διαδικτυακά, αναφέρετέ το στο «κατόπιν συνεννόησης».'}}};
+const EDU={
+ en:{m:'At a glance › Education',
+  0:['Any courses or professional certifications related to your work?','For example: real estate, property valuation or negotiation courses.'],
+  4:['Any courses or professional certifications related to your work?','For example: a technical school diploma, health and safety certification, or training in specific trades or materials.'],
+  5:['Any courses or professional certifications related to your work?','For example: tourism or hospitality studies, short-term rental management courses, or first-aid training.'],1:['Where did you study law, and what further qualifications do you hold?','University and degree, plus any postgraduate degree or certified training relevant to property work.'],
+  2:['Where did you study engineering, and what further qualifications do you hold?','University and degree (for example NTUA or another Polytechnic school), plus postgraduate studies or certifications, such as structural assessment or energy inspection.'],
+  3:['Where did you study architecture, and what further qualifications do you hold?','University and degree, plus postgraduate studies or certified training, for example in the restoration of traditional buildings or sustainable design.'],
+  6:['Your education and professional qualifications.','University and degree (for example economics or accounting), plus any international qualification (for example ACCA) or specialised training in international tax.']},
+ el:{m:'Με μια ματιά › Σπουδές',
+  0:['Έχετε παρακολουθήσει σεμινάρια ή έχετε επαγγελματικές πιστοποιήσεις σχετικές με τη δουλειά σας;','Για παράδειγμα: σεμινάρια κτηματομεσιτών, εκτίμησης ακινήτων ή διαπραγμάτευσης.'],
+  4:['Έχετε παρακολουθήσει σεμινάρια ή έχετε επαγγελματικές πιστοποιήσεις σχετικές με τη δουλειά σας;','Για παράδειγμα: πτυχίο τεχνικής σχολής, πιστοποίηση υγιεινής και ασφάλειας ή εκπαίδευση σε συγκεκριμένες ειδικότητες ή υλικά.'],
+  5:['Έχετε παρακολουθήσει σεμινάρια ή έχετε επαγγελματικές πιστοποιήσεις σχετικές με τη δουλειά σας;','Για παράδειγμα: σπουδές στον τουρισμό ή τη φιλοξενία, σεμινάρια διαχείρισης βραχυχρόνιων μισθώσεων ή εκπαίδευση πρώτων βοηθειών.'],1:['Πού σπουδάσατε νομικά και ποια άλλα προσόντα έχετε;','Πανεπιστήμιο και πτυχίο, καθώς και τυχόν μεταπτυχιακό ή πιστοποιημένη εκπαίδευση σχετική με ακίνητα.'],
+  2:['Πού σπουδάσατε μηχανικός και ποια άλλα προσόντα έχετε;','Πανεπιστήμιο και πτυχίο (για παράδειγμα ΕΜΠ ή άλλη Πολυτεχνική Σχολή), καθώς και μεταπτυχιακά ή πιστοποιήσεις, όπως στατική αποτίμηση ή ενεργειακός επιθεωρητής.'],
+  3:['Πού σπουδάσατε αρχιτεκτονική και ποια άλλα προσόντα έχετε;','Πανεπιστήμιο και πτυχίο, καθώς και μεταπτυχιακά ή πιστοποιημένη εκπαίδευση, για παράδειγμα στην αποκατάσταση παραδοσιακών κτιρίων ή στον βιώσιμο σχεδιασμό.'],
+  6:['Οι σπουδές και τα επαγγελματικά σας προσόντα.','Πανεπιστήμιο και πτυχίο (για παράδειγμα οικονομικά ή λογιστική), καθώς και τυχόν διεθνή πιστοποίηση (για παράδειγμα ACCA) ή εξειδικευμένη εκπαίδευση στη διεθνή φορολογία.']}};
+const tot=p=>build(p).reduce((a,s)=>a+s.qs.filter(q=>!rule(p,q.n).opt).length,0);
+/* ---------- PHOTOS (kept in IndexedDB on this device until sent) ---------- */
+const PH={}; let phDB=null;
+const phKey=(p,n)=>p+'-'+n;
+const phGet=(p,n)=>PH[phKey(p,n)]||[];
+function phOpen(){return new Promise(res=>{try{const r=indexedDB.open('vilaow-photos',1);r.onupgradeneeded=()=>r.result.createObjectStore('ph');
+  r.onsuccess=()=>{phDB=r.result;const tx=phDB.transaction('ph','readonly'),st=tx.objectStore('ph'),c=st.openCursor();
+   c.onsuccess=()=>{const cur=c.result;if(cur){PH[cur.key]=cur.value;cur.continue();}else res();};c.onerror=()=>res();};r.onerror=()=>res();}catch(e){res();}});}
+function phSave2(k){try{if(!phDB)return;phDB.transaction('ph','readwrite').objectStore('ph').put(PH[k]||[],k);}catch(e){}}
+function phSave(p,n){try{if(!phDB)return;phDB.transaction('ph','readwrite').objectStore('ph').put(phGet(p,n),phKey(p,n));}catch(e){}}
+async function resize(file){const MAX=1600; let bmp;
+  try{bmp=await createImageBitmap(file);}catch(e){bmp=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=URL.createObjectURL(file);});}
+  const k=Math.min(1,MAX/Math.max(bmp.width,bmp.height)), c=document.createElement('canvas'); c.width=Math.round(bmp.width*k); c.height=Math.round(bmp.height*k);
+  const x=c.getContext('2d'); x.fillStyle='#fff'; x.fillRect(0,0,c.width,c.height); x.drawImage(bmp,0,0,c.width,c.height);
+  return {name:(file.name||'photo').replace(/\.[^.]+$/,'')+'.jpg',type:'image/jpeg',data:c.toDataURL('image/jpeg',0.85)};}
+const PHT={en:{opt:n=>`Optional · up to ${n} photos`,add1:'Add photo',addN:'Add photos',remove:'Remove photo',max:n=>`Up to ${n} photos`,req:(a,b)=>'Required · '+(a===b?`${a} photo`:`${a}–${b} photos`),
+  few:(n,k)=>`Please add at least ${n} photo${n>1?'s':''} (${k} so far).`,att:n=>`${n} photo${n>1?'s':''} attached`},
+ el:{opt:n=>`Προαιρετικό · έως ${n} φωτογραφίες`,add1:'Προσθήκη φωτογραφίας',addN:'Προσθήκη φωτογραφιών',remove:'Αφαίρεση φωτογραφίας',max:n=>`Έως ${n} φωτογραφίες`,req:(a,b)=>'Υποχρεωτικό · '+(a===b?`${a} φωτογραφία`:`${a}–${b} φωτογραφίες`),
+  few:(n,k)=>`Προσθέστε τουλάχιστον ${n} ${n>1?'φωτογραφίες':'φωτογραφία'} (${k} μέχρι τώρα).`,att:n=>`${n} ${n>1?'φωτογραφίες':'φωτογραφία'} επισυνάφθηκαν`}};
+/* ---------- DOCUMENTS (licences, certificates…) ---------- */
+const WORK_PH=p=>![1,6].includes(p);
+const DOC_SLOT=(p,n)=>({14:3,15:2,29:5}[n]||(n===16&&p===2?2:0)||(n===16&&p===3?6:0)||((n===18||n===19)&&WORK_PH(p)?6:0));
+const DOC_REQ=(p,n)=>[14,15,29].includes(n)||(n===16&&p===2);
+const dKey=(p,n)=>p+'-doc'+n, dGet=(p,n)=>PH[dKey(p,n)]||[];
+const DOC_MB=10, DOC_TOTAL_MB=40;
+const DT={en:{need:'To be verified, attach the document for this item.',needText:'Please also fill in the details above for the attached document.',fmtReq:'PDF or photo · required to be verified',fmtPh:'Photos · at least 4 recommended, not required',fmtArch:'Photos of these projects · strongly recommended',
+  lbl:{14:'Attach your licence or registration certificate',15:'Attach your insurance certificate',29:'Attach diplomas or certificates',16:'Attach the report',18:'Add photos of this work: before and after, the site, the result',19:'Add photos of this work: before and after, the site, the result',163:'Add photos of these projects'},
+  btn:'Attach file',fmt:'PDF or photo · optional',remove:'Remove file',big:`Each file can be up to ${DOC_MB} MB`,total:`Documents can total up to ${DOC_TOTAL_MB} MB`,max:n=>`Up to ${n} files here`,att:n=>`${n} document${n>1?'s':''} attached`},
+ el:{need:'Για να επαληθευτείτε, επισυνάψτε το έγγραφο για αυτό το στοιχείο.',needText:'Συμπληρώστε επίσης τα στοιχεία παραπάνω για το έγγραφο που επισυνάψατε.',fmtReq:'PDF ή φωτογραφία · απαιτείται για επαλήθευση',fmtPh:'Φωτογραφίες · προτείνονται τουλάχιστον 4, όχι υποχρεωτικά',fmtArch:'Φωτογραφίες αυτών των έργων · συνιστάται ιδιαίτερα',
+  lbl:{14:'Επισυνάψτε την άδεια ή τη βεβαίωση εγγραφής σας',15:'Επισυνάψτε το ασφαλιστήριο',29:'Επισυνάψτε πτυχία ή πιστοποιητικά',16:'Επισυνάψτε την έκθεση',18:'Προσθέστε φωτογραφίες αυτής της δουλειάς: πριν και μετά, το εργοτάξιο, το αποτέλεσμα',19:'Προσθέστε φωτογραφίες αυτής της δουλειάς: πριν και μετά, το εργοτάξιο, το αποτέλεσμα',163:'Προσθέστε φωτογραφίες αυτών των έργων'},
+  btn:'Επισύναψη αρχείου',fmt:'PDF ή φωτογραφία · προαιρετικό',remove:'Αφαίρεση αρχείου',big:`Κάθε αρχείο έως ${DOC_MB} MB`,total:`Τα έγγραφα συνολικά έως ${DOC_TOTAL_MB} MB`,max:n=>`Έως ${n} αρχεία εδώ`,att:n=>`${n} ${n>1?'έγγραφα επισυνάφθηκαν':'έγγραφο επισυνάφθηκε'}`}};
+const fmtSize=b=>b>1048576?(b/1048576).toFixed(1)+' MB':Math.max(1,Math.round(b/1024))+' KB';
+const readURL=f=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(f);});
+async function toDoc(f){ if(/^image\//.test(f.type)){const x=await resize(f); x.size=Math.round(x.data.length*0.75); x.name=f.name.replace(/\.[^.]+$/,'')+'.jpg'; return x;}
+  return {name:f.name,type:f.type||'application/pdf',data:await readURL(f),size:f.size};}
+function docsField(q){const T=DT[S.lang], list=dGet(S.prof,q.n), mx=DOC_SLOT(S.prof,q.n);
+  const arch=q.n===16&&S.prof===3, ph=q.n===18||q.n===19||arch, lbl=arch?T.lbl[163]:T.lbl[q.n], fmt=DOC_REQ(S.prof,q.n)?T.fmtReq:(arch?T.fmtArch:ph?T.fmtPh:T.fmt);
+  return `<div class="docs ${ph?'work':''}"><div class="docs-h">${lbl} <span>${fmt}</span></div>
+   ${list.map((f,i)=>`<div class="doc">${/^image/.test(f.type)?`<img class="doc-th" src="${f.data}" alt="">`:`<span class="doc-ic" aria-hidden="true">PDF</span>`}<span class="doc-n">${esc(f.name)}</span><span class="doc-s">${fmtSize(f.size||0)}</span>
+     <button type="button" class="doc-del" data-n="${q.n}" data-i="${i}" aria-label="${T.remove}: ${esc(f.name)}">×</button></div>`).join('')}
+   ${list.length<mx?`<label class="doc-add"><input type="file" class="doc-in" data-n="${q.n}" accept="${ph?'image/\x2a':'application/pdf,image/\x2a'}" ${mx-list.length>1?'multiple':''}><span aria-hidden="true">${ph?'+':'📎'}</span> ${ph?PHT[S.lang].addN:T.btn}</label>`:''}</div>`;}
+/* ---------- SENDING TO GOOGLE SHEETS ---------- */
+/* Paste the Web App URL of the Vilaow Apps Script here (see setup steps). */
+const SHEET_URL='https://script.google.com/macros/s/AKfycbxmcP-hc9qHOfGe7uE6UCU3DJmF4hdYudL5sHiP-o-sAxqPVVvaBc9S5EF6S5Q5wyyiTA/exec';
+Object.assign(D.en.ui,{notice:'Samples shown in this form are illustrative placeholders, never answers. Your answers save as a draft on this device until you press Send.',
+ finalTxt:'When every question is answered, press Send. Your answers and photos go straight to Vilaow.',
+ manual:'If sending fails, check your connection and try again. As a last resort, copy the text above and send it to Vilaow by email or WhatsApp, with your photos.',
+ foot:'Companion to the seven Vilaow profile templates. Sample content in this questionnaire is illustrative placeholder text, never an answer. Answers stay on this device as a draft until you press Send. Badges appear only after Vilaow verifies the evidence.',
+ send:'Send to Vilaow',sending:'Sending…',sent:'Sent. Thank you, Vilaow has received your answers.',sentOn:d=>`Sent to Vilaow on ${d}. You can edit and send again if needed.`,
+ sendFail:'Sending failed. Please check your connection and try again, or copy the answers below and send them to Vilaow.'});
+Object.assign(D.el.ui,{notice:'Τα δείγματα σε αυτήν τη φόρμα είναι ενδεικτικά placeholders, ποτέ απαντήσεις. Οι απαντήσεις αποθηκεύονται ως πρόχειρο σε αυτήν τη συσκευή μέχρι να πατήσετε Αποστολή.',
+ finalTxt:'Όταν απαντηθεί κάθε ερώτηση, πατήστε Αποστολή. Οι απαντήσεις και οι φωτογραφίες σας φτάνουν απευθείας στη Vilaow.',
+ manual:'Αν η αποστολή αποτύχει, ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά. Ως τελευταία λύση, αντιγράψτε το παραπάνω κείμενο και στείλτε το στη Vilaow με email ή WhatsApp, μαζί με τις φωτογραφίες σας.',
+ foot:'Συνοδευτικό των επτά προτύπων προφίλ της Vilaow. Τα δείγματα περιεχομένου σε αυτό το ερωτηματολόγιο είναι ενδεικτικά placeholders, ποτέ απαντήσεις. Οι απαντήσεις παραμένουν σε αυτήν τη συσκευή ως πρόχειρο μέχρι να πατήσετε Αποστολή. Τα σήματα εμφανίζονται μόνο αφού η Vilaow επαληθεύσει τα στοιχεία.',
+ send:'Αποστολή στη Vilaow',sending:'Αποστολή…',sent:'Εστάλη. Ευχαριστούμε, η Vilaow έλαβε τις απαντήσεις σας.',sentOn:d=>`Εστάλη στη Vilaow στις ${d}. Μπορείτε να επεξεργαστείτε και να στείλετε ξανά αν χρειαστεί.`,
+ sendFail:'Η αποστολή απέτυχε. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά ή αντιγράψτε τις απαντήσεις παρακάτω και στείλτε τες στη Vilaow.'});
+D.en.landing.fillP='Each questionnaire is a working form: choose your profession, type your answers under each question, and the page keeps them as a draft on this device. When you are done, press Send and your answers go straight to Vilaow. Sample content from the templates appears only as illustrative placeholders, never as default answers.';
+D.el.landing.fillP='Κάθε ερωτηματολόγιο είναι λειτουργική φόρμα: επιλέγετε το επάγγελμά σας, πληκτρολογείτε τις απαντήσεις σας κάτω από κάθε ερώτηση και η σελίδα τις κρατά ως πρόχειρο σε αυτήν τη συσκευή. Όταν ολοκληρώσετε, πατάτε Αποστολή και οι απαντήσεις φτάνουν απευθείας στη Vilaow. Τα δείγματα περιεχομένου από τα πρότυπα εμφανίζονται μόνο ως ενδεικτικά placeholders, ποτέ ως προεπιλεγμένες απαντήσεις.';
+D.en.landing.how[2]='Upload your photos in the last section and press Send: your answers and photos go straight to Vilaow.';
+D.el.landing.how[2]='Ανεβάστε τις φωτογραφίες σας στην τελευταία ενότητα και πατήστε Αποστολή: απαντήσεις και φωτογραφίες φτάνουν απευθείας στη Vilaow.';
+D.en.landing.foot='Companion to the seven profile templates. Answers typed here stay on the device as a draft until the professional presses Send. Nothing here changes the live site at valow-mono.vercel.app.';
+D.el.landing.foot='Συνοδευτικό των επτά προτύπων προφίλ. Οι απαντήσεις που πληκτρολογούνται εδώ παραμένουν στη συσκευή ως πρόχειρο μέχρι ο επαγγελματίας να πατήσει Αποστολή. Τίποτα εδώ δεν αλλάζει τον ζωντανό ιστότοπο valow-mono.vercel.app.';
+Object.assign(D.en.landing,{eyebrow:'Vilaow · Professional onboarding',title:'Your Vilaow profile questionnaire',
+ lead:'Choose your profession and answer in your own words. Your answers become your profile on Vilaow.',
+ howT:'How it works',how:['Choose your profession, in English or Greek.','Answer each question in your own words. Your answers save automatically on this device, so you can stop and continue later.','Add your photos in the last section, sign the consent and press Send. Everything goes straight to Vilaow.','Vilaow checks your details: licence or registry, insurance, references, past work and the interview with our team. Your profile and badges go live only after this check.'],
+ foot:'Your answers stay on this device as a draft until you press Send. Badges appear only after Vilaow verifies your details.'});
+Object.assign(D.el.landing,{eyebrow:'Vilaow · Ένταξη επαγγελματιών',title:'Το ερωτηματολόγιο του προφίλ σας στη Vilaow',
+ lead:'Επιλέξτε το επάγγελμά σας και απαντήστε με δικά σας λόγια. Οι απαντήσεις σας γίνονται το προφίλ σας στη Vilaow.',
+ howT:'Πώς λειτουργεί',how:['Επιλέξτε το επάγγελμά σας, στα Αγγλικά ή στα Ελληνικά.','Απαντήστε σε κάθε ερώτηση με δικά σας λόγια. Οι απαντήσεις αποθηκεύονται αυτόματα σε αυτήν τη συσκευή, ώστε να μπορείτε να σταματήσετε και να συνεχίσετε αργότερα.','Προσθέστε τις φωτογραφίες σας στην τελευταία ενότητα, υπογράψτε τη συναίνεση και πατήστε Αποστολή. Όλα φτάνουν απευθείας στη Vilaow.','Η Vilaow ελέγχει τα στοιχεία σας: άδεια ή μητρώο, ασφάλιση, συστάσεις, προηγούμενη δουλειά και τη συνέντευξη με την ομάδα μας. Το προφίλ και τα σήματα δημοσιεύονται μόνο μετά από αυτόν τον έλεγχο.'],
+ foot:'Οι απαντήσεις σας μένουν σε αυτήν τη συσκευή ως πρόχειρο μέχρι να πατήσετε Αποστολή. Τα σήματα εμφανίζονται μόνο αφού η Vilaow επαληθεύσει τα στοιχεία σας.'});
+D.en.ui.foot='Examples in this questionnaire are only examples, never answers. Your answers stay on this device as a draft until you press Send. Badges appear only after Vilaow verifies your details.';
+D.el.ui.foot='Τα παραδείγματα σε αυτό το ερωτηματολόγιο είναι μόνο παραδείγματα, ποτέ απαντήσεις. Οι απαντήσεις σας μένουν σε αυτήν τη συσκευή ως πρόχειρο μέχρι να πατήσετε Αποστολή. Τα σήματα εμφανίζονται μόνο αφού η Vilaow επαληθεύσει τα στοιχεία σας.';
+function payload(){const cur=S.lang; S.lang='en'; const p=S.prof, A=answers(p), pr=D.en.profs[p];
+  const rows=build(p).flatMap(s=>s.qs.map(q=>{let v=(A[q.n]||'').trim(); if(q.type==='areas')v=areasText(v); if(q.type==='primary')v=(validate(p,8,v).ok?areaName(v,'en'):''); if(q.type==='channels')v=chText(v,'en'); if(q.type==='photos')v=phGet(p,q.n).length?PHT.en.att(phGet(p,q.n).length):''; if(q.type==='sig')v=/^data:image/.test(v)?'Signed':''; if(q.type==='refs')v=refText(v,'en'); if(q.type==='commit')v=cmtText(p,v,'en'); return {n:q.n,d:q.d,section:s.label,q:q.t,a:v};}));
+  const photos=[27,28].flatMap(n=>phGet(p,n).map((f,i)=>({q:n,name:f.name,type:f.type,data:f.data.split(',')[1]}))).concat(/^data:image\/png/.test(A[26]||'')?[{q:26,name:'signature.png',type:'image/png',data:A[26].split(',')[1]}]:[]);
+  const docs=[14,15,16,18,19,29].flatMap(n=>DOC_SLOT(p,n)?dGet(p,n).map(f=>({q:n,name:f.name,type:f.type,data:f.data.split(',')[1]})):[]);
+  S.lang=cur; return {profession:pr.name,lang:cur,answers:rows,photos,docs};}
+async function sendToSheet(){ const body=JSON.stringify(payload());
+  if(window.google&&google.script&&google.script.run){
+    return new Promise((ok,no)=>google.script.run.withSuccessHandler(r=>(r&&r.ok)?ok():no(new Error((r&&r.error)||'failed'))).withFailureHandler(no).submitQuestionnaire(body)); }
+  if(!/^https:\/\/script\.google(usercontent)?\.com\//.test(SHEET_URL)) throw new Error('not configured');
+  await fetch(SHEET_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body}); }
+const SAMPLE_NOTE={en:t=>`Illustrative sample questions in the ${t} template. Placeholders, not your answers.`,el:t=>`Ενδεικτικές δείγμα-ερωτήσεις στο πρότυπο ${t}. Placeholders, όχι οι απαντήσεις σας.`};
+
+/* ---------- STATE ---------- */
+const S={lang:'en',prof:null,sec:0};
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
+const mem={};
+function answers(p){const k='vilaow-q-'+p; if(!mem[k]) mem[k]=store.get(k)||{}; return mem[k];}
+function saveAns(p){return store.set('vilaow-q-'+p,answers(p));}
+const pref=store.get('vilaow-q-lang'); if(pref==='el'||pref==='en') S.lang=pref;
+
+/* build questions for a profession */
+function build(p){
+  const L=D[S.lang], pr=L.profs[p]; let n=0;
+  let d=0; const AQ=AREA_Q[S.lang];
+  return L.secs.map((s,si)=>({...s,title:(si===5&&pr.sec6)?pr.sec6:s.title,qs:s.qs.map(q=>{n++; const o=pr.over[n]; let t=o?o[0]:q[0], h=o?(o[1]||''):q[1], m=(o&&o[2])||q[2]; if(h==='@HINT10')h=pr.hint10; if(n===18)h=(h?h+' ':'')+(S.lang==='el'?'Δύο ή περισσότερα παραδείγματα κάνουν το προφίλ σας πολύ πιο δυνατό.':'Two examples or more make your profile much stronger.');
+    let type='text'; if(n===6){type='areas'; t=AQ.q6[p]; h=AQ.hint+(AQ.extra[p]?' '+AQ.extra[p]:'');} if(n===8){type='primary'; h=AQ.primaryHint;} if(n===27||n===28) type='photos'; if(n===26) type='sig'; if(n===20) type='refs'; if(n===25) type='commit';
+    return {n,t,h,m,type};}).filter(q=>q.n!==7&&q.n!==12&&q.n!==17&&q.n!==19&&!(q.n===16&&[0,1,4,5].includes(p))).flatMap(q=>(q.n===14&&EDU[S.lang][p])?[q,{n:29,t:EDU[S.lang][p][0],h:EDU[S.lang][p][1],m:EDU[S.lang].m,type:'text'}]:[q]).flatMap(q=>q.n===24?[q,{n:30,t:CHQ[S.lang].t,h:CHQ[S.lang].h,m:CHQ[S.lang].m,type:'channels'}]:[q]).map(q=>({...q,d:++d}))}));
+}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+/* ---------- MINIMUM DETAIL RULES ---------- */
+/* w = min words · num = needs a digit · year = needs a year · lines = min questions · contacts = min people with email/phone · items = min listed items · contact = email + phone */
+const RULES={1:{w:2},2:{w:2},4:{num:1},10:{w:15},11:{items:2},12:{w:6},13:{lines:4,max:6},14:{num:1},15:{opt:1},29:{w:3},17:{w:2},18:{w:20,year:1},19:{w:15,year:1},21:{w:3,num:1},22:{w:6},23:{w:4},24:{contact:1}};
+const PROF_RULES={
+ 0:{16:{contacts:2},29:{opt:1}},
+ 1:{16:{contacts:2}},
+ 2:{},
+ 3:{16:{items:3}},
+ 4:{16:{contacts:3},29:{opt:1}},
+ 5:{16:{contacts:3},18:{w:20},29:{opt:1}},
+ 6:{16:{}}};
+const VM={
+ en:{req:r=>[r.opt&&'Optional',r.w&&`Minimum ${r.w} words`,r.num&&'Include a number',r.year&&'Include the year',r.lines&&'4 to 6 questions, one per line',r.contacts&&`Contact details for ${r.contacts} people`,r.items&&`At least ${r.items} items`,r.contact&&'Email and phone number'].filter(Boolean).join(' · '),
+     w:(n,k)=>`Too short: please write at least ${n} words (${k} so far).`,num:'Please include a number.',year:'Please include the year (for example 2025).',lines:k=>`Please list at least 4 questions, one per line (${k} so far).`,linesMax:k=>`Please list no more than 6 questions (${k} so far).`,
+     contacts:(n,k)=>`Please give an email or phone number for at least ${n} people (${k} so far).`,items:(n,k)=>`Please list at least ${n}, separated by commas or new lines (${k} so far).`,
+     contact:'Please include both an email address and a phone number.',short:'Needs more detail:',locked:'Sending unlocks once every question is answered and meets its minimum.',words:'words'},
+ el:{req:r=>[r.opt&&'Προαιρετικό',r.w&&`Τουλάχιστον ${r.w} λέξεις`,r.num&&'Συμπεριλάβετε αριθμό',r.year&&'Συμπεριλάβετε το έτος',r.lines&&'4 έως 6 ερωτήσεις, μία ανά γραμμή',r.contacts&&`Στοιχεία επικοινωνίας για ${r.contacts} άτομα`,r.items&&`Τουλάχιστον ${r.items} στοιχεία`,r.contact&&'Email και αριθμός τηλεφώνου'].filter(Boolean).join(' · '),
+     w:(n,k)=>`Πολύ σύντομο: γράψτε τουλάχιστον ${n} λέξεις (${k} μέχρι τώρα).`,num:'Συμπεριλάβετε έναν αριθμό.',year:'Συμπεριλάβετε το έτος (για παράδειγμα 2025).',lines:k=>`Γράψτε τουλάχιστον 4 ερωτήσεις, μία ανά γραμμή (${k} μέχρι τώρα).`,linesMax:k=>`Γράψτε το πολύ 6 ερωτήσεις (${k} μέχρι τώρα).`,
+     contacts:(n,k)=>`Δώστε email ή τηλέφωνο για τουλάχιστον ${n} άτομα (${k} μέχρι τώρα).`,items:(n,k)=>`Αναφέρετε τουλάχιστον ${n}, χωρισμένα με κόμμα ή νέα γραμμή (${k} μέχρι τώρα).`,
+     contact:'Συμπεριλάβετε και διεύθυνση email και αριθμό τηλεφώνου.',short:'Χρειάζεται περισσότερη λεπτομέρεια:',locked:'Η αποστολή ενεργοποιείται όταν κάθε ερώτηση έχει απαντηθεί και καλύπτει το ελάχιστο.',words:'λέξεις'}};
+const OPT_Q=[14,15,16,17,28,29];
+const PHOTO_R=(p,n)=>n===27?{photos:1,max:1}:n===28?{photos:1,max:(p===1||p===6)?3:4,opt:1}:null;
+const rule=(p,n)=>{const pr=PROF_RULES[p]||{}; const r=(n in pr)?pr[n]:(RULES[n]||{}); return OPT_Q.includes(n)?{...r,opt:1}:r;};
+const KEY={en:{tag:'One of the most important sections',ph:'Nothing convinces like seeing it with your own eyes. Clients look for proof of past work, so be specific and add real photos of every example: before and after, the site, the finished result.',
+  conf:'Clients look for proof of past work. Be specific: the situation, what you did and the real outcome, without confidential details. Concrete results convince far more than general descriptions.'},
+ el:{tag:'Μία από τις πιο σημαντικές ενότητες',ph:'Τίποτα δεν πείθει όσο αυτό που βλέπει κανείς με τα μάτια του. Οι πελάτες αναζητούν αποδείξεις προηγούμενης δουλειάς, γι’ αυτό να είστε συγκεκριμένοι και προσθέστε πραγματικές φωτογραφίες σε κάθε παράδειγμα: πριν και μετά, το εργοτάξιο, το τελικό αποτέλεσμα.',
+  conf:'Οι πελάτες αναζητούν αποδείξεις προηγούμενης δουλειάς. Να είστε συγκεκριμένοι: η κατάσταση, τι κάνατε και το πραγματικό αποτέλεσμα, χωρίς εμπιστευτικά στοιχεία. Τα συγκεκριμένα αποτελέσματα πείθουν πολύ περισσότερο από τις γενικές περιγραφές.'}};
+const OPT_SEC={en:{tag:'Optional section',txt:'This section is not mandatory, but professionals who complete it get priority and precedence on Vilaow. To be verified, you must attach the relevant documents for every item you fill in: licence, insurance certificate, diplomas.',nav:'Optional'},
+ el:{tag:'Προαιρετική ενότητα',txt:'Αυτή η ενότητα δεν είναι υποχρεωτική, αλλά οι επαγγελματίες που τη συμπληρώνουν λαμβάνουν προτεραιότητα και προβάδισμα στη Vilaow. Για να επαληθευτείτε, πρέπει να επισυνάψετε τα σχετικά έγγραφα για κάθε στοιχείο που συμπληρώνετε: άδεια, ασφαλιστήριο, πτυχία.',nav:'Προαιρετικό'}};
+const nWords=v=>v.trim().split(/\s+/).filter(Boolean).length;
+const nLines=v=>Math.max(v.split('\n').filter(l=>l.trim()).length,(v.match(/[?;]/g)||[]).length);
+const EMAIL=/[^\s@,;]+@[^\s@,;]+\.[^\s@,;]+/g, PHONE=/\+?\d[\d\s\-().\/]{5,}\d/g;
+const phones=v=>(v.match(PHONE)||[]).filter(x=>(x.match(/\d/g)||[]).length>=7);
+const nContacts=v=>{const segCount=v.split(/\n|;/).filter(x=>(x.match(EMAIL)||[]).length||phones(x).length).length;
+  return Math.max(segCount,(v.match(EMAIL)||[]).length,phones(v).length);};
+const nItems=v=>v.split(/\n|,|;/).filter(x=>x.trim()).length;
+function validate(p,n,v){v=v||''; const r=rule(p,n), M=VM[S.lang];
+  const pr_=PHOTO_R(p,n); if(pr_){const k=phGet(p,n).length; if(!k) return pr_.opt?{ok:true,empty:true,msg:''}:{ok:false,empty:true,msg:''}; return k>=pr_.photos?{ok:true,msg:''}:{ok:false,msg:PHT[S.lang].few(pr_.photos,k)};}
+  if(DOC_REQ(p,n)){const k=dGet(p,n).length, t=v.trim(); if(t&&!k) return {ok:false,msg:DT[S.lang].need}; if(!t&&k) return {ok:false,msg:DT[S.lang].needText};}
+  if(n===20){const o=refParse(v), T=REFT[S.lang]; if(o.a==='no') return {ok:true,msg:''}; if(o.a!=='yes') return {ok:false,empty:true,msg:''}; const rows=o.r.filter(x=>(x[0]||'').trim()||(x[1]||'').trim()); if(!rows.length) return {ok:false,empty:true,msg:''}; if(rows.some(x=>(x[0]||'').trim().length<2||((x[1]||'').match(/\d/g)||[]).length<7)) return {ok:false,msg:T.bad}; return {ok:true,msg:''};}
+  if(n===25){const o=cmtParse(v), need=o.c==='other'||!!CMT[S.lang].extra[p]; if(!o.c) return {ok:false,empty:true,msg:''}; if(need&&!o.t.trim()) return {ok:false,empty:true,msg:''}; if(need&&nWords(o.t)<3) return {ok:false,msg:o.c==='other'?CMT[S.lang].needOther:CMT[S.lang].needExtra}; return {ok:true,msg:''};}
+  if(n===26) return /^data:image\/png/.test(v)?{ok:true,msg:''}:{ok:false,empty:true,msg:''};
+  if(n===6) return selAreas(v).length?{ok:true,msg:''}:{ok:false,empty:true,msg:''};
+  if(n===8) return (v&&selAreas(answers(p)[6]).includes(v))?{ok:true,msg:''}:{ok:false,empty:true,msg:''};
+  if(n===30){const o=chParse(v); if(!o.list.length) return {ok:false,empty:true,msg:''}; if(!o.main) return {ok:false,msg:CHQ[S.lang].mainReq}; return {ok:true,msg:''};}
+  if(!v.trim()) return r.opt?{ok:true,empty:true,msg:''}:{ok:false,empty:true,msg:''};
+  if(r.contact){ if(!(v.match(EMAIL)||[]).length||!phones(v).length) return {ok:false,msg:M.contact}; }
+  if(r.contacts){const k=nContacts(v); if(k<r.contacts) return {ok:false,msg:M.contacts(r.contacts,k)};}
+  if(r.items){const k=nItems(v); if(k<r.items) return {ok:false,msg:M.items(r.items,k)};}
+  if(r.lines){const k=nLines(v); if(k<r.lines) return {ok:false,msg:M.lines(k)}; if(r.max&&k>r.max) return {ok:false,msg:M.linesMax(k)};}
+  if(r.w){const k=nWords(v); if(k<r.w) return {ok:false,msg:M.w(r.w,k)};}
+  if(r.num && !/\d/.test(v)) return {ok:false,msg:M.num};
+  if(r.year && !/\b(19|20)\d{2}\b/.test(v)) return {ok:false,msg:M.year};
+  return {ok:true,msg:''};}
+function reqLine(p,n,v){v=v||''; const r=rule(p,n), M=VM[S.lang];
+  const pr_=PHOTO_R(p,n); if(pr_){const k=phGet(p,n).length,ok=k>=pr_.photos; return `<span>${ok?'✓ ':''}${pr_.opt?PHT[S.lang].opt(pr_.max):PHT[S.lang].req(pr_.photos,pr_.max)}</span><span class="cnt">${k} / ${pr_.max}</span>`;} if(!Object.keys(r).length) return '';
+  const c=validate(p,n,v); let cnt='';
+  if(r.w) cnt=`${Math.min(nWords(v),r.w)} / ${r.w} ${M.words}`; else if(r.lines) cnt=`${nLines(v)} / ${r.lines}–${r.max||r.lines}`;
+  else if(r.contacts) cnt=`${Math.min(nContacts(v),r.contacts)} / ${r.contacts}`; else if(r.items) cnt=`${Math.min(nItems(v),r.items)} / ${r.items}`;
+  return `<span>${c.ok&&!c.empty?'✓ ':''}${M.req(r)}</span>${cnt?`<span class="cnt">${cnt}</span>`:''}`;}
+const count=p=>{const a=answers(p);return build(p).reduce((c,s)=>c+s.qs.filter(q=>!rule(p,q.n).opt&&validate(p,q.n,a[q.n]).ok).length,0)};
+const app=document.getElementById('app');
+const pin='<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>';
+const check='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+
+/* ---------- LANDING ---------- */
+function renderLanding(){
+  const L=D[S.lang], g=L.landing;
+  document.getElementById('backBtn').hidden=true;
+  app.innerHTML=`<div class="wrap">
+   <section class="hero"><span class="eyebrow">${g.eyebrow}</span><h1>${g.title}</h1><p>${g.lead}</p></section>
+   <p class="step-label">${g.step}</p><h2 style="font-size:26px">${g.choose}</h2>
+   <div class="grid">${L.profs.map((p,i)=>{const c=count(i);return `<button class="prof" data-p="${i}" type="button">
+     <span class="n">${i+1}</span><span style="flex:1"><b>${p.name}</b><small>${p.sub}</small>
+     <span class="bar" aria-hidden="true"><i style="width:${c/tot(i)*100}%"></i></span><span class="cnt">${c} / ${tot(i)}</span></span></button>`}).join('')}</div>
+   <section class="panel"><h2>${g.howT}</h2>
+     <ol class="steps">${g.how.map((h,i)=>`<li><span>${i+1}</span><div>${h}</div></li>`).join('')}</ol></section>
+   <p class="foot">${g.foot}</p></div>`;
+  app.querySelectorAll('.prof').forEach(b=>b.onclick=()=>{S.prof=+b.dataset.p;S.sec=0;render();window.scrollTo(0,0);});
+}
+
+/* ---------- FORM ---------- */
+const CH=[['whatsapp','WhatsApp','WhatsApp'],['viber','Viber','Viber'],['phone','Phone call','Τηλεφωνική κλήση'],['email','Email','Email'],['video','Video call','Βιντεοκλήση']];
+const CHQ={en:{t:'What is the best way for clients to reach you?',h:'Tick every way that works for you, then choose your main one. Your main one is shown first on your profile.',m:'Profile › how to reach you',main:'Main',mainReq:'Choose your main way.'},
+ el:{t:'Ποιος είναι ο καλύτερος τρόπος να επικοινωνούν μαζί σας οι πελάτες;',h:'Σημειώστε όλους τους τρόπους που σας εξυπηρετούν και μετά επιλέξτε τον κύριο. Ο κύριος εμφανίζεται πρώτος στο προφίλ σας.',m:'Προφίλ › τρόπος επικοινωνίας',main:'Κύριος',mainReq:'Επιλέξτε τον κύριο τρόπο.'}};
+const chParse=v=>{const parts=String(v||'').split('|'); const list=(parts[0]||'').split(',').filter(x=>CH.some(c=>c[0]===x)); let main=(parts[1]||'').replace('main=',''); if(!list.includes(main)) main=list.length===1?list[0]:''; return {list,main};};
+const chName=(id,L)=>{const c=CH.find(c=>c[0]===id); return c?(L==='el'?c[2]:c[1]):id;};
+const chText=(v,L)=>{L=L||S.lang; const o=chParse(v); if(!o.list.length) return ''; const M=CHQ[L].main.toLowerCase(); return [o.main,...o.list.filter(x=>x!==o.main)].filter(Boolean).map(x=>chName(x,L)+(x===o.main?' ('+M+')':'')).join(', ');};
+function channelsField(q,v){const o=chParse(v), L=S.lang, Q=CHQ[L];
+  return `<fieldset style="border:0;margin:0;padding:0" aria-describedby="h${q.n}"><legend style="padding:0;font-weight:600;font-size:17.5px;line-height:1.45"><span class="sr">${q.d}. </span>${q.t}</legend><p class="hint" id="h${q.n}">${q.h}</p>
+   <div class="chs">${CH.map((c,i)=>{const on=o.list.includes(c[0]);return `<div class="ch ${on?'on':''}"><label><input type="checkbox" class="chk" value="${c[0]}"${i===0?` id="t${q.n}"`:''} ${on?'checked':''}>${L==='el'?c[2]:c[1]}</label>${on?`<label class="chm"><input type="radio" name="chmain" class="chr" value="${c[0]}" ${o.main===c[0]?'checked':''}>${Q.main}</label>`:''}</div>`}).join('')}</div></fieldset>`;}
+function areasField(q,v){const ids=selAreas(v), L=S.lang; let first=true;
+  return `<fieldset class="areas-wrap" style="border:0;margin:0;padding:0" aria-describedby="h${q.n}"><legend style="padding:0;font-weight:600;font-size:17.5px;line-height:1.45"><span class="sr">${q.d}. </span>${q.t}</legend>
+   <p class="hint" id="h${q.n}">${q.h}</p><div class="areas">${AREAS.map(r=>{const has=r.subs.some(x=>ids.includes(x[0]));
+   return `<div class="region ${has?'has':''}" role="group" aria-label="${r[L]}"><b>${r[L]}</b>${r.subs.map(x=>{const id=first?` id="t6"`:''; first=false;
+     return `<label><input type="checkbox" class="area" value="${x[0]}"${id} ${ids.includes(x[0])?'checked':''}>${L==='en'?x[1]:x[2]}</label>`}).join('')}</div>`}).join('')}</div>
+   <div class="other"><label for="ox">${OTHER[L].lbl}</label><div class="other-row"><input type="text" id="ox" maxlength="60" placeholder="${OTHER[L].ph}"><button type="button" class="btn sec" id="oxAdd">${OTHER[L].add}</button></div>
+   ${ids.filter(i=>i.startsWith('x:')).map(i=>`<span class="ochip">${esc(i.slice(2))}<button type="button" class="ox-del" data-id="${esc(i)}" aria-label="${OTHER[L].remove}: ${esc(i.slice(2))}">×</button></span>`).join('')}</div></fieldset>`;}
+function photosField(q){const P=PHT[S.lang], list=phGet(S.prof,q.n), mx=PHOTO_R(S.prof,q.n).max, full=list.length>=mx;
+  return `<label for="t${q.n}" id="l${q.n}"><span class="sr">${q.d}. </span>${q.t}</label>${q.h?`<p class="hint ${q.n===27?'must':''}" id="h${q.n}">${q.h}</p>`:''}
+   <div class="ph-grid" id="g${q.n}">${list.map((f,i)=>`<figure class="ph"><img src="${f.data}" alt=""><button type="button" class="ph-del" data-n="${q.n}" data-i="${i}" aria-label="${P.remove} ${i+1}">×</button></figure>`).join('')}
+   ${full?'':`<label class="ph-add"><input type="file" id="t${q.n}" class="ph-in" data-n="${q.n}" accept="image/\x2a" ${mx>1?'multiple':''} aria-describedby="${q.h?`h${q.n} `:''}r${q.n} e${q.n}">
+     <span aria-hidden="true">+</span>${mx>1?P.addN:P.add1}</label>`}</div>`;}
+function primaryOpts(v){const ids=selAreas(answers(S.prof)[6]), AQ=AREA_Q[S.lang];
+  if(!ids.length) return `<option value="">${AQ.pickFirst}</option>`;
+  return `<option value="">${AQ.choose}</option>`+ids.map(id=>`<option value="${id}" ${id===v?'selected':''}>${esc(areaName(id))}</option>`).join('');}
+
+const CT_CHIPS={"en": [["First-time buyers from abroad", "Holiday-home buyers", "Buy-to-let investors", "Retirees moving to Greece", "Families relocating to Greece", "Golden Visa buyers", "Luxury villa buyers", "Buyers on a modest budget"], ["Buyers who cannot attend the signing", "Golden Visa applicants", "Heirs of inherited property", "Sellers living abroad", "Buyers of plots and old houses", "Owners in a property dispute", "Company or joint purchases", "First-time buyers in Greece"], ["Buyers before a pre-contract", "Buyers of older houses", "Plot buyers", "Owners needing a building legalisation", "Owners planning a renovation", "Owners living abroad", "Investors checking several properties", "Sellers preparing their paperwork"], ["Owners renovating an older house", "Plot buyers planning a new build", "Families designing a holiday home", "Investors building rental villas", "Owners of traditional stone houses", "Owners abroad needing full supervision", "Projects on a modest budget", "Luxury projects"], ["Owners abroad renovating before the season", "Buyers of older houses", "New builds with an architect", "Kitchen and bathroom renovations", "Small repairs and maintenance", "Pools and outdoor works", "Stone house restorations", "Villa complexes"], ["Owners abroad renting a holiday home", "Owners who visit a few weeks a year", "Investors with several units", "Airbnb and Booking hosts", "Long-term rentals", "Luxury villas", "New owners setting up a rental", "Maintenance only, no guests"], ["Non-resident owners", "Golden Visa applicants", "Owners with rental income", "Retirees moving to Greece", "Buyers who need an AFM", "Heirs dealing with inheritance tax", "Digital nomads", "Business owners"]], "el": [["Αγοραστές από το εξωτερικό που αγοράζουν πρώτη φορά", "Αγοραστές εξοχικής κατοικίας", "Επενδυτές για ενοικίαση", "Συνταξιούχοι που μετακομίζουν στην Ελλάδα", "Οικογένειες που μετακομίζουν στην Ελλάδα", "Αγοραστές για Golden Visa", "Αγοραστές πολυτελών βιλών", "Αγοραστές με μικρό προϋπολογισμό"], ["Αγοραστές που δεν μπορούν να παραστούν στην υπογραφή", "Αιτούντες Golden Visa", "Κληρονόμοι ακινήτων", "Πωλητές που ζουν στο εξωτερικό", "Αγοραστές οικοπέδων και παλιών σπιτιών", "Ιδιοκτήτες σε διαφορά για ακίνητο", "Αγορές μέσω εταιρείας ή από κοινού", "Αγοραστές για πρώτη φορά στην Ελλάδα"], ["Αγοραστές πριν από το προσύμφωνο", "Αγοραστές παλιών σπιτιών", "Αγοραστές οικοπέδων", "Ιδιοκτήτες που χρειάζονται τακτοποίηση", "Ιδιοκτήτες που σχεδιάζουν ανακαίνιση", "Ιδιοκτήτες που ζουν στο εξωτερικό", "Επενδυτές που ελέγχουν πολλά ακίνητα", "Πωλητές που ετοιμάζουν τα έγγραφά τους"], ["Ιδιοκτήτες που ανακαινίζουν παλιό σπίτι", "Αγοραστές οικοπέδων για νέα κατασκευή", "Οικογένειες που σχεδιάζουν εξοχικό", "Επενδυτές που χτίζουν βίλες για ενοικίαση", "Ιδιοκτήτες παραδοσιακών πέτρινων σπιτιών", "Ιδιοκτήτες στο εξωτερικό που θέλουν πλήρη επίβλεψη", "Έργα με μικρό προϋπολογισμό", "Πολυτελή έργα"], ["Ιδιοκτήτες στο εξωτερικό που ανακαινίζουν πριν τη σεζόν", "Αγοραστές παλιών σπιτιών", "Νέες κατασκευές με αρχιτέκτονα", "Ανακαινίσεις κουζίνας και μπάνιου", "Μικρές επισκευές και συντήρηση", "Πισίνες και εξωτερικοί χώροι", "Αναστηλώσεις πέτρινων σπιτιών", "Συγκροτήματα βιλών"], ["Ιδιοκτήτες στο εξωτερικό που νοικιάζουν εξοχικό", "Ιδιοκτήτες που έρχονται λίγες εβδομάδες τον χρόνο", "Επενδυτές με πολλά ακίνητα", "Οικοδεσπότες Airbnb και Booking", "Μακροχρόνιες μισθώσεις", "Πολυτελείς βίλες", "Νέοι ιδιοκτήτες που ξεκινούν ενοικίαση", "Μόνο συντήρηση, χωρίς επισκέπτες"], ["Ιδιοκτήτες μη κάτοικοι Ελλάδας", "Αιτούντες Golden Visa", "Ιδιοκτήτες με εισόδημα από ενοίκια", "Συνταξιούχοι που μετακομίζουν στην Ελλάδα", "Αγοραστές που χρειάζονται ΑΦΜ", "Κληρονόμοι με φόρο κληρονομιάς", "Ψηφιακοί νομάδες", "Επιχειρηματίες"]]};
+const ctList=v=>(v||'').split(/,|\n/).map(x=>x.trim()).filter(Boolean);
+function chipsField(v){const cur=ctList(v).map(x=>x.toLowerCase()); return `<div class="chips2" aria-label="${S.lang==='el'?'Παραδείγματα':'Examples'}">${CT_CHIPS[S.lang][S.prof].map(c=>`<button type="button" class="ctc" aria-pressed="${cur.includes(c.toLowerCase())}">${cur.includes(c.toLowerCase())?'✓ ':'+ '}${esc(c)}</button>`).join('')}</div>`;}
+const REFT={en:{hint:'If yes, add the name and phone number of up to three clients.',name:'Full name',phone:'Phone number',add:'+ Add another',del:'Remove',bad:'Please give a full name and a phone number for each reference.',n:'Reference'},
+ el:{hint:'Αν ναι, προσθέστε το όνομα και το τηλέφωνο έως τριών πελατών.',name:'Ονοματεπώνυμο',phone:'Αριθμός τηλεφώνου',add:'+ Προσθήκη',del:'Αφαίρεση',bad:'Δώστε ονοματεπώνυμο και αριθμό τηλεφώνου για κάθε σύσταση.',n:'Σύσταση'}};
+const refParse=v=>{v=v||''; if(v==='yes'||v==='no') return {a:v,r:[]}; try{const o=JSON.parse(v); return {a:o.a||'',r:Array.isArray(o.r)?o.r:[]};}catch(e){return {a:'',r:[]};}};
+function refText(v,l){const o=refParse(v), Y=YN[l||S.lang]; if(!o.a) return ''; if(o.a==='no') return Y.no; return [Y.yes].concat(o.r.filter(x=>(x[0]||'').trim()||(x[1]||'').trim()).map(x=>(x[0]||'').trim()+' — '+(x[1]||'').trim())).join('\n');}
+function refField(q,v){const T=REFT[S.lang], Y=YN[S.lang], o=refParse(v); const rows=o.r.length?o.r:[['','']];
+  return `<fieldset class="chg"><legend><span class="sr">${q.d}. </span>${q.t}</legend>${q.h?`<p class="hint" id="h${q.n}">${q.h}</p>`:''}<p class="hint">${T.hint}</p>
+  <div class="opts">${['yes','no'].map(k=>`<label class="opt"><input type="radio" class="yn" name="yn20" value="${k}" ${o.a===k?'checked':''}><span>${Y[k]}</span></label>`).join('')}</div></fieldset>
+  ${o.a==='yes'?`<div class="refs">${rows.map((x,i)=>`<div class="refrow"><span class="refn">${T.n} ${i+1}</span><input class="rn" type="text" autocomplete="off" aria-label="${T.n} ${i+1}: ${T.name}" placeholder="${T.name}" value="${esc(x[0]||'')}"><input class="rp" type="tel" autocomplete="off" aria-label="${T.n} ${i+1}: ${T.phone}" placeholder="${T.phone}" value="${esc(x[1]||'')}">${rows.length>1?`<button type="button" class="refdel" data-i="${i}" aria-label="${T.del} ${i+1}">×</button>`:''}</div>`).join('')}
+   ${rows.length<3?`<button type="button" class="btn sec" id="refAdd">${T.add}</button>`:''}</div>`:''}`;}
+const YN={en:{yes:'Yes',no:'No'},el:{yes:'Ναι',no:'Όχι'}};
+const ynText=(v,l)=>(v==='yes'||v==='no')?YN[l||S.lang][v]:'';
+function ynField(q,v){const T=YN[S.lang]; return `<fieldset class="chg"><legend><span class="sr">${q.d}. </span>${q.t}</legend>${q.h?`<p class="hint" id="h${q.n}">${q.h}</p>`:''}
+  <div class="opts">${['yes','no'].map(k=>`<label class="opt"><input type="radio" class="yn" name="yn20" value="${k}" ${v===k?'checked':''}><span>${T[k]}</span></label>`).join('')}</div></fieldset>`;}
+const CMT={en:{yes:'Yes, I contact the client within one business day',other:'I have a different commitment',otherL:'Your commitment',needOther:'Please describe your commitment (at least 3 words).',needExtra:'Please answer the question above (at least 3 words).',
+   extra:{4:'How often do owners get progress updates during the works?',5:'How fast do you respond to an emergency at a property?'}},
+ el:{yes:'Ναι, επικοινωνώ με τον πελάτη εντός μιας εργάσιμης ημέρας',other:'Έχω διαφορετική δέσμευση',otherL:'Η δέσμευσή σας',needOther:'Περιγράψτε τη δέσμευσή σας (τουλάχιστον 3 λέξεις).',needExtra:'Απαντήστε στην παραπάνω ερώτηση (τουλάχιστον 3 λέξεις).',
+   extra:{4:'Πόσο συχνά ενημερώνονται οι ιδιοκτήτες για την πρόοδο των εργασιών;',5:'Πόσο γρήγορα ανταποκρίνεστε σε έκτακτο περιστατικό σε ακίνητο;'}}};
+const cmtParse=v=>{v=v||''; const i=v.indexOf('|'); return i<0?{c:'',t:v}:{c:v.slice(0,i),t:v.slice(i+1)};};
+function cmtText(p,v,l){const T=CMT[l||S.lang], o=cmtParse(v); if(!o.c) return ''; let out=o.c==='yes'?T.yes:T.other+': '+o.t.trim(); if(T.extra[p]&&o.c==='yes'&&o.t.trim()) out+='\n'+T.extra[p]+' '+o.t.trim(); else if(T.extra[p]&&o.c!=='yes') out+='\n('+T.extra[p]+')'; return out;}
+function cmtField(q,v){const T=CMT[S.lang], o=cmtParse(v), ex=T.extra[S.prof], show=o.c==='other'||(ex&&o.c);
+  return `<fieldset class="chg"><legend><span class="sr">${q.d}. </span>${q.t}</legend>${q.h?`<p class="hint" id="h${q.n}">${q.h}</p>`:''}
+  <div class="opts col">${['yes','other'].map(k=>`<label class="opt"><input type="radio" class="cmt" name="cmt25" value="${k}" ${o.c===k?'checked':''}><span>${T[k]}</span></label>`).join('')}</div></fieldset>
+  ${show?`<label for="t25c" class="sub2">${o.c==='other'?T.otherL+(ex?' · '+ex:''):ex}</label><textarea id="t25c" class="cmtt" rows="3" placeholder="${D[S.lang].ui.ph}">${esc(o.t)}</textarea>`:''}`;}
+const SIGT={en:{clear:'Clear',done:'Signed',ok:'Signature saved',aria:'Signature pad'},el:{clear:'Καθαρισμός',done:'Υπογράφηκε',ok:'Η υπογραφή αποθηκεύτηκε',aria:'Πεδίο υπογραφής'}};
+function sigField(q,v){const T=SIGT[S.lang], has=/^data:image/.test(v);
+  return `<label for="sig${q.n}"><span class="sr">${q.d}. </span>${q.t}</label>${q.h?`<p class="hint" id="h${q.n}">${q.h}</p>`:''}
+  <div class="sigbox"><canvas id="sig${q.n}" class="sigpad" data-n="${q.n}" role="img" aria-label="${T.aria}" aria-describedby="h${q.n}"></canvas><span class="sigline" aria-hidden="true"></span></div>
+  <div class="sigrow"><button type="button" class="btn sec sigclr" data-n="${q.n}">${T.clear}</button><span class="sigok" ${has?'':'hidden'}>✓ ${T.ok}</span></div>`;}
+function wireSig(){app.querySelectorAll('canvas.sigpad').forEach(cv=>{const n=+cv.dataset.n, A=answers(S.prof), r=window.devicePixelRatio||1;
+  const w=cv.clientWidth||600, h=cv.clientHeight||180; cv.width=w*r; cv.height=h*r; const c=cv.getContext('2d'); c.scale(r,r); c.lineWidth=2.4; c.lineCap='round'; c.lineJoin='round'; c.strokeStyle='#14213d';
+  if(/^data:image/.test(A[n]||'')){const im=new Image(); im.onload=()=>c.drawImage(im,0,0,w,h); im.src=A[n];}
+  let draw=false, moved=false, last=null; const pt=e=>{const b=cv.getBoundingClientRect(); return [e.clientX-b.left,e.clientY-b.top];};
+  cv.addEventListener('pointerdown',e=>{e.preventDefault(); cv.setPointerCapture(e.pointerId); draw=true; last=pt(e); c.beginPath(); c.arc(last[0],last[1],1.2,0,7); c.fillStyle='#14213d'; c.fill(); moved=true;});
+  cv.addEventListener('pointermove',e=>{if(!draw)return; e.preventDefault(); const p=pt(e); c.beginPath(); c.moveTo(last[0],last[1]); c.lineTo(p[0],p[1]); c.stroke(); last=p; moved=true;});
+  const end=()=>{if(!draw)return; draw=false; if(!moved)return; const o=document.createElement('canvas'); o.width=w; o.height=h; const oc=o.getContext('2d'); oc.fillStyle='#fff'; oc.fillRect(0,0,w,h); oc.drawImage(cv,0,0,w,h);
+    A[n]=o.toDataURL('image/png'); saveAns(S.prof); const ok=cv.closest('.q').querySelector('.sigok'); if(ok) ok.hidden=false; cv.dispatchEvent(new CustomEvent('sigchange',{bubbles:true}));};
+  cv.addEventListener('pointerup',end); cv.addEventListener('pointercancel',end); cv.addEventListener('pointerleave',end);});
+  app.querySelectorAll('.sigclr').forEach(b=>b.onclick=()=>{const n=+b.dataset.n; answers(S.prof)[n]=''; saveAns(S.prof); const y=scrollY; renderForm(); scrollTo(0,y);});}
+function renderForm(){
+  const L=D[S.lang], U=L.ui, pr=L.profs[S.prof], secs=build(S.prof), A=answers(S.prof);
+  const bb=document.getElementById('backBtn'); bb.hidden=false; bb.innerHTML=`<span aria-hidden="true">←</span><span class="bt">${U.back.replace('← ','')}</span>`; bb.setAttribute('aria-label',U.back.replace('← ',''));
+  const done=count(S.prof);
+  const nav=secs.map((s,i)=>{const optS=i===4, filled=s.qs.filter(q=>(A[q.n]||'').trim()&&validate(S.prof,q.n,A[q.n]).ok).length, a=optS?filled:s.qs.filter(q=>validate(S.prof,q.n,A[q.n]).ok).length, full=a===s.qs.length;
+    const parts=s.label.split(' · ');
+    return `<button type="button" data-s="${i}" class="${full?'done':''}" ${S.sec===i?'aria-current="step"':''}>
+      <span class="dot">${full?check:i+1}</span><span class="t"><span class="full">${parts[1]||s.label}</span><span class="c"><br>${optS?`${OPT_SEC[S.lang].nav} · `:''}${i===5?'★ ':''}${a} / ${s.qs.length}</span></span></button>`}).join('')
+    +`<button type="button" data-s="9" class="review" ${S.sec===9?'aria-current="step"':''}><span class="dot">✓</span><span class="t"><span class="full">${U.review}</span></span></button>`;
+  let body='';
+  if(S.sec<9){
+    const s=secs[S.sec];
+    body=`<section class="sec-card" aria-labelledby="sh"><span class="lbl">${s.label}</span><h2 id="sh">${s.title}</h2>
+      ${S.sec===4?`<div class="prio"><b>${OPT_SEC[S.lang].tag}</b>${OPT_SEC[S.lang].txt}</div>`:''}${S.sec===5?`<div class="key"><b>${KEY[S.lang].tag}</b>${WORK_PH(S.prof)?KEY[S.lang].ph:KEY[S.lang].conf}</div>`:''}${s.intro?`<p class="intro">${s.intro}</p>`:''}
+      ${s.note?`<div class="note"><b>${s.note[0]}</b>${s.note[1]}</div>`:''}
+      ${s.samples?`<div class="samples"><span class="stag">${U.sampleTag}</span><ol>${pr.samples.map(x=>`<li>${x}</li>`).join('')}</ol><p>${SAMPLE_NOTE[S.lang](S.lang==='en'?pr.tpl:pr.tplG)}</p></div>`:''}
+      ${s.fees?`<table class="fees">${pr.fees.map((f,i)=>`<tr class="${i===0?'keep':'smp'}"><th scope="row">${f[0]}</th><td>${f[1]}</td></tr>`).join('')}</table><p class="small">${s.feeNote}</p>`:''}
+      ${s.qs.map(q=>{const v=A[q.n]||'', c=validate(S.prof,q.n,v), rl=reqLine(S.prof,q.n,v);return `<div class="q ${c.ok&&!c.empty?'ok':(!c.empty?'bad':'')}" id="q${q.n}"><span class="qn" aria-hidden="true">${c.ok&&!c.empty?check:q.d}</span><div>
+        ${q.type==='sig'?sigField(q,v):q.type==='refs'?refField(q,v):q.type==='commit'?cmtField(q,v):q.type==='areas'?areasField(q,v):q.type==='channels'?channelsField(q,v):q.type==='photos'?photosField(q):`<label for="t${q.n}"><span class="sr">${q.d}. </span>${q.t}</label>${q.h?`<p class="hint" id="h${q.n}">${q.h}</p>`:''}
+        ${q.type==='primary'?`<select id="t${q.n}" data-n="${q.n}" aria-describedby="h${q.n}">${primaryOpts(v)}</select>`:
+        `<textarea id="t${q.n}" data-n="${q.n}" rows="3" placeholder="${U.ph}" aria-describedby="${q.h?`h${q.n} `:''}${rl?`r${q.n} `:''}e${q.n}" ${!c.ok&&!c.empty?'aria-invalid="true"':''}>${esc(v)}</textarea>`}`}
+        ${q.n===11?chipsField(v):''}${DOC_SLOT(S.prof,q.n)?docsField(q):''}${rl?`<div class="req ${c.ok&&!c.empty?'met':''}" id="r${q.n}">${rl}</div>`:''}<p class="err" id="e${q.n}" role="alert">${c.msg}</p>
+        <span class="map">${pin}${q.m}</span></div></div>`}).join('')}
+      <div class="pager"><button type="button" class="btn sec" id="prev" ${S.sec===0?'hidden':''}>${U.prev}</button><span></span>
+        <button type="button" class="btn pri" id="next">${S.sec===8?U.review+' →':U.next}</button></div></section>`;
+  } else {
+    const missing=[], short=[]; secs.forEach(s=>s.qs.forEach(q=>{const c=validate(S.prof,q.n,A[q.n]); if(c.empty&&!c.ok)missing.push(q); else if(!c.ok)short.push(q);})); const VMs=VM[S.lang], allOk=!missing.length&&!short.length;
+    body=`<section class="sec-card" aria-labelledby="sh"><span class="lbl">${U.finalLbl}</span><h2 id="sh">${U.finalTitle}</h2>
+      <p class="intro">${U.finalTxt}</p>
+      <p style="font-weight:700;margin:0">${U.answered(done,tot(S.prof))}</p>
+      ${missing.length?`<p style="margin:12px 0 0;font-weight:600">${U.unanswered}</p><div class="chips">${missing.map(q=>`<button type="button" data-go="${q.n}">${q.d}</button>`).join('')}</div>`:(short.length?'':`<div class="allok">${check} ${U.answered(tot(S.prof),tot(S.prof))}</div>`)}
+      ${short.length?`<p style="margin:12px 0 0;font-weight:600">${VMs.short}</p><div class="chips warn">${short.map(q=>`<button type="button" data-go="${q.n}">${q.d}</button>`).join('')}</div>`:''}
+      <button type="button" class="btn gold" id="send" ${allOk?'':'disabled aria-describedby="lk"'}>${U.send}</button>
+      <p class="sendmsg" id="sm" role="status" aria-live="polite">${(store.get('vilaow-sent-'+S.prof))?U.sentOn(store.get('vilaow-sent-'+S.prof)):''}</p>
+      <pre class="preview" id="pv" tabindex="0">${esc(exportText())}</pre>
+      <button type="button" class="btn sec" id="copy" ${allOk?'':'disabled'}>${U.copy}</button>${allOk?'':`<p class="small" id="lk" style="margin:10px 0 0;color:#7a5a12;font-weight:600">${VMs.locked}</p>`}
+      <p class="small" style="margin-top:12px">${U.manual}</p>
+      <div class="closing"><b>${U.closeT(tot(S.prof))}</b>${U.closeS(pr.tpl)}</div></section>`;
+  }
+  app.innerHTML=`<div class="wrap fhead"><div class="meta">${U.qof(S.prof+1)}</div><h1>${pr.name}</h1><div class="sub">${pr.sub}</div>
+     <div class="notice">${U.notice}</div></div>
+   <div class="progress"><div class="wrap"><div class="row"><span id="pc">${done} / ${tot(S.prof)}</span><span class="saved" id="sv" aria-live="polite"></span>
+     ${S.sec<9?`<button type="button" class="back" id="skip" style="min-height:34px;padding:4px 14px;font-size:14px">${U.skip}</button>`:''}</div>
+     <div class="track" role="progressbar" aria-valuemin="0" aria-valuemax="${tot(S.prof)}" aria-valuenow="${done}" aria-label="${U.answered(done,tot(S.prof))}"><i id="pb" style="width:${done/tot(S.prof)*100}%"></i></div></div></div>
+   <div class="wrap layout"><nav class="nav" aria-label="${S.lang==='en'?'Sections':'Ενότητες'}">${nav}</nav><div>${body}</div></div>
+   <div class="wrap"><p class="foot">${U.foot}</p></div>`;
+  wire(); wireSig(); app.querySelectorAll('canvas.sigpad').forEach(cv=>cv.addEventListener('sigchange',()=>{if(window.__sigRefresh)window.__sigRefresh(+cv.dataset.n);}));
+}
+function exportText(){
+  const L=D[S.lang], pr=L.profs[S.prof], A=answers(S.prof); let out=`Vilaow · ${pr.name} · ${pr.sub}\n`;
+  build(S.prof).forEach(s=>{out+=`\n— ${s.label} —\n`; s.qs.forEach(q=>{let v=(A[q.n]||'').trim(); if(q.type==='areas')v=areasText(v); if(q.type==='primary')v=(validate(S.prof,8,v).ok?areaName(v):''); if(q.type==='channels')v=chText(v); if(q.type==='photos')v=phGet(S.prof,q.n).length?PHT[S.lang].att(phGet(S.prof,q.n).length):''; if(q.type==='sig')v=/^data:image/.test(v)?SIGT[S.lang].done:''; if(q.type==='refs')v=refText(v); if(q.type==='commit')v=cmtText(S.prof,v); if(DOC_SLOT(S.prof,q.n)&&dGet(S.prof,q.n).length) v=(v?v+'\n':'')+'['+DT[S.lang].att(dGet(S.prof,q.n).length)+']'; out+=`\n${q.d}. ${q.t}\n${v||'—'}\n`;});});
+  return out;
+}
+function goSec(i,focusQ){S.sec=i;renderForm();
+  const t=focusQ?document.getElementById('t'+focusQ):null;
+  if(t){t.scrollIntoView({block:'center'});t.focus({preventScroll:true});} else {const h=document.getElementById('sh'); if(h){window.scrollTo({top:h.getBoundingClientRect().top+scrollY-170});}}
+}
+function wire(){
+  app.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>goSec(+b.dataset.s));
+  const nx=document.getElementById('next'); if(nx) nx.onclick=()=>goSec(S.sec+1);
+  const pv=document.getElementById('prev'); if(pv) pv.onclick=()=>goSec(S.sec-1);
+  const sk=document.getElementById('skip'); if(sk) sk.onclick=()=>goSec(9);
+  app.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const n=+b.dataset.go; const si=build(S.prof).findIndex(s=>s.qs.some(q=>q.n===n)); goSec(si,n);});
+  let timer; const qmap={}; build(S.prof).forEach(x=>x.qs.forEach(q=>qmap[q.n]=q));
+  const refresh=(n,el)=>{const A=answers(S.prof), v=A[n]||'', c=validate(S.prof,n,v), ok=c.ok, q=document.getElementById('q'+n); if(!q)return;
+      const shown=ok&&!c.empty; q.classList.toggle('ok',shown); q.querySelector('.qn').innerHTML=shown?check:qmap[n].d;
+      if(q.classList.contains('bad')||ok){ q.classList.toggle('bad',!ok&&!c.empty); q.querySelector('.err').textContent=c.msg; if(el) el.toggleAttribute('aria-invalid',!ok&&!c.empty); }
+      const rq=document.getElementById('r'+n); if(rq){rq.innerHTML=reqLine(S.prof,n,v); rq.classList.toggle('met',ok&&!c.empty);}
+      const d=count(S.prof); document.getElementById('pc').textContent=d+' / '+tot(S.prof); document.getElementById('pb').style.width=d/tot(S.prof)*100+'%';
+      document.querySelector('.track').setAttribute('aria-valuenow',d);
+      const s=build(S.prof)[S.sec], optS=S.sec===4, a=s.qs.filter(x=>(!optS||(A[x.n]||'').trim())&&validate(S.prof,x.n,A[x.n]).ok).length, nb=app.querySelector(`.nav button[data-s="${S.sec}"]`);
+      nb.querySelector('.c').innerHTML=`<br>${optS?`${OPT_SEC[S.lang].nav} · `:''}${S.sec===5?'★ ':''}${a} / ${s.qs.length}`; nb.classList.toggle('done',a===s.qs.length); nb.querySelector('.dot').innerHTML=a===s.qs.length?check:S.sec+1;
+      clearTimeout(timer); timer=setTimeout(()=>{ if(saveAns(S.prof)) document.getElementById('sv').textContent='✓ '+D[S.lang].ui.saved; },400);};
+  window.__sigRefresh=n=>refresh(n);
+  app.querySelectorAll('.ctc').forEach(b=>b.onclick=()=>{const t=document.getElementById('t11'); if(!t)return; const c=b.textContent.replace(/^[✓+] /,''); let l=ctList(t.value); const i=l.findIndex(x=>x.toLowerCase()===c.toLowerCase());
+    if(i>=0){l.splice(i,1); b.setAttribute('aria-pressed','false'); b.textContent='+ '+c;} else {l.push(c); b.setAttribute('aria-pressed','true'); b.textContent='✓ '+c;}
+    t.value=l.join(', '); t.dispatchEvent(new Event('input'));});
+  const refSave=(re)=>{const a=(app.querySelector('input.yn:checked')||{}).value||''; const r=[...app.querySelectorAll('.refrow')].map(row=>[row.querySelector('.rn').value,row.querySelector('.rp').value]); answers(S.prof)[20]=a?JSON.stringify({a,r}):''; saveAns(S.prof); if(re){const y=scrollY; renderForm(); scrollTo(0,y);} else refresh(20);};
+  app.querySelectorAll('input.yn').forEach(x=>x.addEventListener('change',()=>refSave(true)));
+  app.querySelectorAll('.refrow input').forEach(x=>{x.addEventListener('input',()=>refSave(false)); x.addEventListener('blur',()=>{const c=validate(S.prof,20,answers(S.prof)[20]),q=document.getElementById('q20'); q.classList.toggle('bad',!c.ok&&!c.empty); q.querySelector('.err').textContent=c.msg;});});
+  const ra=document.getElementById('refAdd'); if(ra) ra.onclick=()=>{const o=refParse(answers(S.prof)[20]); if(o.r.length<3){o.r.push(['','']); answers(S.prof)[20]=JSON.stringify(o); saveAns(S.prof); const y=scrollY; renderForm(); scrollTo(0,y); const l=app.querySelectorAll('.refrow .rn'); l[l.length-1]?.focus({preventScroll:true});}};
+  app.querySelectorAll('.refdel').forEach(b=>b.onclick=()=>{const o=refParse(answers(S.prof)[20]); o.r.splice(+b.dataset.i,1); if(!o.r.length)o.r=[['','']]; answers(S.prof)[20]=JSON.stringify(o); saveAns(S.prof); const y=scrollY; renderForm(); scrollTo(0,y);});
+  const cmtSet=()=>{const c=(app.querySelector('input.cmt:checked')||{}).value||'', t=(document.getElementById('t25c')||{}).value||''; answers(S.prof)[25]=c||t?c+'|'+t:''; };
+  app.querySelectorAll('input.cmt').forEach(x=>x.addEventListener('change',()=>{cmtSet(); saveAns(S.prof); const y=scrollY; renderForm(); scrollTo(0,y);}));
+  const ct=document.getElementById('t25c'); if(ct){const g=()=>{ct.style.height='auto';ct.style.height=Math.max(96,ct.scrollHeight+2)+'px'}; g(); ct.addEventListener('input',()=>{g(); cmtSet(); refresh(25);}); ct.addEventListener('blur',()=>{const c=validate(S.prof,25,answers(S.prof)[25]),q=ct.closest('.q'); q.classList.toggle('bad',!c.ok&&!c.empty); q.querySelector('.err').textContent=c.msg;});}
+  app.querySelectorAll('textarea[data-n]').forEach(t=>{
+    const grow=()=>{t.style.height='auto';t.style.height=Math.max(96,t.scrollHeight+2)+'px'}; grow();
+    t.addEventListener('input',()=>{grow(); answers(S.prof)[t.dataset.n]=t.value; refresh(+t.dataset.n,t);});
+  });
+  const setAreas=list=>{const A=answers(S.prof); A[6]=list.join(','); if(A[8]&&!selAreas(A[6]).includes(A[8])) A[8]=''; saveAns(S.prof); const y=scrollY; renderForm(); scrollTo(0,y);};
+  const oxA=document.getElementById('oxAdd'), ox=document.getElementById('ox');
+  if(oxA){ const add=()=>{const t=ox.value.replace(/[,]/g,' ').replace(/\s+/g,' ').trim(); if(!t)return; const cur=selAreas(answers(S.prof)[6]); const id='x:'+t;
+      if(!cur.some(i=>i.toLowerCase()===id.toLowerCase())) cur.push(id); setAreas(cur); document.getElementById('ox')?.focus();};
+    oxA.onclick=add; ox.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();add();}}); }
+  app.querySelectorAll('.ox-del').forEach(b=>b.onclick=()=>setAreas(selAreas(answers(S.prof)[6]).filter(i=>i!==b.dataset.id)));
+  app.querySelectorAll('input.area').forEach(cb=>cb.addEventListener('change',()=>{const A=answers(S.prof);
+    A[6]=[...app.querySelectorAll('input.area:checked')].map(x=>x.value).concat(selAreas(A[6]).filter(i=>i.startsWith('x:'))).join(',');
+    cb.closest('.region').classList.toggle('has',!!cb.closest('.region').querySelector('input:checked'));
+    const sel=document.getElementById('t8'); if(sel){ if(A[8]&&!selAreas(A[6]).includes(A[8])) A[8]=''; sel.innerHTML=primaryOpts(A[8]); refresh(8,sel);} 
+    refresh(6);}));
+  app.querySelectorAll('input.chk,input.chr').forEach(x=>x.addEventListener('change',()=>{const A=answers(S.prof); const list=[...app.querySelectorAll('input.chk:checked')].map(c=>c.value); let main=(app.querySelector('input.chr:checked')||{}).value||''; if(!list.includes(main)) main=list.length===1?list[0]:''; A[30]=list.length?list.join(',')+'|main='+main:''; saveAns(S.prof); const y=scrollY; renderForm(); scrollTo(0,y);}));
+  app.querySelectorAll('.ph-in').forEach(inp=>inp.addEventListener('change',async()=>{const n=+inp.dataset.n, mx=PHOTO_R(S.prof,n).max, k=phKey(S.prof,n);
+    const files=[...inp.files].filter(f=>/^image\//.test(f.type)); const room=mx-phGet(S.prof,n).length; if(files.length>room) toast(PHT[S.lang].max(mx));
+    const added=[]; for(const f of files.slice(0,Math.max(0,room))){try{added.push(await resize(f));}catch(e){}}
+    PH[k]=phGet(S.prof,n).concat(added); answers(S.prof)[n]=PH[k].length?'photos':''; phSave(S.prof,n); saveAns(S.prof);
+    const y=scrollY; renderForm(); scrollTo(0,y); const q=document.getElementById('q'+n); if(q&&!validate(S.prof,n,'').ok&&phGet(S.prof,n).length){q.classList.add('bad');q.querySelector('.err').textContent=validate(S.prof,n,'').msg;}
+    const a=document.getElementById('t'+n); if(a&&!a.disabled)a.focus({preventScroll:true});}));
+  app.querySelectorAll('.ph-del').forEach(b=>b.addEventListener('click',()=>{const n=+b.dataset.n,k=phKey(S.prof,n); PH[k]=phGet(S.prof,n).filter((_,i)=>i!==+b.dataset.i);
+    answers(S.prof)[n]=PH[k].length?'photos':''; phSave(S.prof,n); saveAns(S.prof); const y=scrollY; renderForm(); scrollTo(0,y); document.getElementById('t'+n)?.focus({preventScroll:true});}));
+  app.querySelectorAll('.doc-in').forEach(inp=>inp.addEventListener('change',async()=>{const n=+inp.dataset.n, mx=DOC_SLOT(S.prof,n), k=dKey(S.prof,n), T=DT[S.lang];
+    let files=[...inp.files]; const room=mx-dGet(S.prof,n).length; if(files.length>room){toast(T.max(mx)); files=files.slice(0,room);}
+    const used=[14,15,16,18,19,29].reduce((a,m)=>a+dGet(S.prof,m).reduce((b,f)=>b+(f.size||0),0),0); let tot=used; const added=[];
+    for(const f of files){ if(f.size>DOC_MB*1048576){toast(T.big);continue;} try{const d=await toDoc(f); if(tot+d.size>DOC_TOTAL_MB*1048576){toast(T.total);continue;} tot+=d.size; added.push(d);}catch(e){} }
+    PH[k]=dGet(S.prof,n).concat(added); phSave2(k); const y=scrollY; renderForm(); scrollTo(0,y);}));
+  app.querySelectorAll('.doc-del').forEach(b=>b.addEventListener('click',()=>{const n=+b.dataset.n,k=dKey(S.prof,n); PH[k]=dGet(S.prof,n).filter((_,i)=>i!==+b.dataset.i); phSave2(k);
+    const y=scrollY; renderForm(); scrollTo(0,y);}));
+  const ps=document.getElementById('t8'); if(ps) ps.addEventListener('change',()=>{answers(S.prof)[8]=ps.value; refresh(8,ps);});
+  app.querySelectorAll('textarea[data-n]').forEach(t=>t.addEventListener('blur',()=>{const n=+t.dataset.n,c=validate(S.prof,n,t.value),q=t.closest('.q');
+    q.classList.toggle('bad',!c.ok&&!c.empty); q.querySelector('.err').textContent=c.msg; t.toggleAttribute('aria-invalid',!c.ok&&!c.empty);}));
+    const cp=document.getElementById('copy');
+  const sb=document.getElementById('send');
+  if(sb) sb.onclick=async()=>{ if(sb.disabled)return; const U=D[S.lang].ui, sm=document.getElementById('sm');
+    sb.disabled=true; sb.textContent=U.sending; sm.classList.remove('fail'); sm.textContent='';
+    try{ await sendToSheet(); const d=new Date().toLocaleString(S.lang==='en'?'en-GB':'el-GR',{dateStyle:'medium',timeStyle:'short'});
+      store.set('vilaow-sent-'+S.prof,d); sm.textContent=U.sent; toast('✓ '+U.sent.split('.')[0]); }
+    catch(e){ sm.classList.add('fail'); sm.textContent=U.sendFail; }
+    sb.disabled=false; sb.textContent=U.send; };
+  if(cp) cp.onclick=async()=>{if(cp.disabled)return; const txt=exportText(); let ok=false;
+    try{await navigator.clipboard.writeText(txt);ok=true}catch(e){}
+    if(!ok){const r=document.createRange();r.selectNodeContents(document.getElementById('pv'));const s=getSelection();s.removeAllRanges();s.addRange(r);try{ok=document.execCommand('copy')}catch(e){}}
+    if(ok) toast(D[S.lang].ui.copied+' ✓');};
+}
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1800);}
+
+/* ---------- ROUTER ---------- */
+function render(){document.documentElement.lang=S.lang;
+  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===S.lang));
+  S.prof===null?renderLanding():renderForm();}
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{S.lang=b.dataset.l;store.set('vilaow-q-lang',S.lang);render();});
+document.getElementById('backBtn').onclick=()=>{S.prof=null;render();window.scrollTo(0,0);};
+document.getElementById('home').onclick=e=>{e.preventDefault();S.prof=null;render();window.scrollTo(0,0);};
+render(); phOpen().then(()=>{ if(S.prof!==null) render(); else render(); });
+</script>
+<script>
+/* Personal link from the CRM email (?pid=<CRM id>): the id goes back with the answers,
+   so they reach the right professional in the CRM even if he writes another email or phone. */
+(function(){
+  var pid = (new URLSearchParams(location.search).get('pid') || '').replace(/\D/g, '').slice(0, 12);
+  var f = window.payload;
+  if (pid && typeof f === 'function') {
+    window.payload = function(){ var p = f.apply(this, arguments); p.pid = pid; return p; };
+  }
+})();
+</script>
+<script>
+/* Personal links (?pid=…) report only that the link was opened and how many questions are answered. The answers themselves are never sent from here. */
+(function(){
+  var pid=(new URLSearchParams(location.search).get('pid')||'').replace(/\D/g,'').slice(0,12);
+  if(!pid) return;
+  var API='https://wcxexiydkxjmwedhvakb.supabase.co/rest/v1/rpc/questionnaire_ping', KEY='sb_publishable_PkGTNOp1zE7Sv4HVYX10rA_ZXNLX2nm';
+  function ping(b){ try{ b.p_pid=+pid; fetch(API,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json',apikey:KEY},body:JSON.stringify(b)}).catch(function(){}); }catch(e){} }
+  var note={en:' We can see how far the questionnaire is filled in (not your answers), so our team can help if you get stuck.',
+            el:' Βλέπουμε πόσο έχει προχωρήσει η συμπλήρωση (όχι τις απαντήσεις σας), ώστε η ομάδα μας να σας βοηθήσει αν κολλήσετε.'};
+  try{ ['en','el'].forEach(function(l){ D[l].landing.foot+=note[l]; D[l].ui.foot+=note[l]; }); render(); }catch(e){}
+  ping({p_ev:'open'});
+  var sent='', last=0;
+  function state(){ try{ if(!S.prof) return null; var pr=D.en.profs[S.prof];
+    return {p_ev:'progress', p_prof:String((pr&&pr.name)||S.prof).slice(0,40), p_answered:count(S.prof), p_total:tot(S.prof)}; }catch(e){ return null; } }
+  function check(force){ var st=state(); if(!st) return; var k=st.p_prof+'|'+st.p_answered+'|'+st.p_total;
+    if(k===sent || (!force && Date.now()-last<15000)) return; sent=k; last=Date.now(); ping(st); }
+  setInterval(function(){ check(false); }, 5000);
+  document.addEventListener('visibilitychange', function(){ if(document.visibilityState==='hidden') check(true); });
+  addEventListener('pagehide', function(){ check(true); });
+})();
+</script>
+</body>
+</html>
