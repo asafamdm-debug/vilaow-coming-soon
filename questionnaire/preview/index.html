@@ -1084,7 +1084,7 @@ render(); phOpen().then(()=>{ if(S.prof!==null) render(); else render(); });
   try{ ['en','el'].forEach(function(l){ D[l].landing.foot+=note[l]; D[l].ui.foot+=note[l]; }); render(); }catch(e){}
   ping({p_ev:'open'});
   var sent='', last=0;
-  function state(){ try{ if(!S.prof) return null; var pr=D.en.profs[S.prof];
+  function state(){ try{ if(S.prof==null) return null; var pr=D.en.profs[S.prof];
     return {p_ev:'progress', p_prof:String((pr&&pr.name)||S.prof).slice(0,40), p_answered:count(S.prof), p_total:tot(S.prof)}; }catch(e){ return null; } }
   function check(force){ var st=state(); if(!st) return; var k=st.p_prof+'|'+st.p_answered+'|'+st.p_total;
     if(k===sent || (!force && Date.now()-last<15000)) return; sent=k; last=Date.now(); ping(st); }
