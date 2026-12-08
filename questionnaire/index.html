@@ -1072,5 +1072,26 @@ render(); phOpen().then(()=>{ if(S.prof!==null) render(); else render(); });
   }
 })();
 </script>
+<script>
+/* Personal links (?pid=…) report only that the link was opened and how many questions are answered. The answers themselves are never sent from here. */
+(function(){
+  var pid=(new URLSearchParams(location.search).get('pid')||'').replace(/\D/g,'').slice(0,12);
+  if(!pid) return;
+  var API='https://wcxexiydkxjmwedhvakb.supabase.co/rest/v1/rpc/questionnaire_ping', KEY='sb_publishable_PkGTNOp1zE7Sv4HVYX10rA_ZXNLX2nm';
+  function ping(b){ try{ b.p_pid=+pid; fetch(API,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json',apikey:KEY},body:JSON.stringify(b)}).catch(function(){}); }catch(e){} }
+  var note={en:' We can see how far the questionnaire is filled in (not your answers), so our team can help if you get stuck.',
+            el:' Βλέπουμε πόσο έχει προχωρήσει η συμπλήρωση (όχι τις απαντήσεις σας), ώστε η ομάδα μας να σας βοηθήσει αν κολλήσετε.'};
+  try{ ['en','el'].forEach(function(l){ D[l].landing.foot+=note[l]; D[l].ui.foot+=note[l]; }); render(); }catch(e){}
+  ping({p_ev:'open'});
+  var sent='', last=0;
+  function state(){ try{ if(S.prof==null) return null; var pr=D.en.profs[S.prof];
+    return {p_ev:'progress', p_prof:String((pr&&pr.name)||S.prof).slice(0,40), p_answered:count(S.prof), p_total:tot(S.prof)}; }catch(e){ return null; } }
+  function check(force){ var st=state(); if(!st) return; var k=st.p_prof+'|'+st.p_answered+'|'+st.p_total;
+    if(k===sent || (!force && Date.now()-last<15000)) return; sent=k; last=Date.now(); ping(st); }
+  setInterval(function(){ check(false); }, 5000);
+  document.addEventListener('visibilitychange', function(){ if(document.visibilityState==='hidden') check(true); });
+  addEventListener('pagehide', function(){ check(true); });
+})();
+</script>
 </body>
 </html>

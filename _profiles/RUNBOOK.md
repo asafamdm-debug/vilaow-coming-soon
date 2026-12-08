@@ -72,3 +72,10 @@ to check in the sheet, how many profiles went live (names), and anything that ne
 - The questionnaire professionals fill in is `questionnaire/index.html` on vilaow.com (since 4 Dec 2026). Edit it there.
 - It sends answers straight to the questionnaire Apps Script (`doPost` → `saveSubmission_`), so the sheet, the CRM and the profile builder work as before. `?pid=<CRM id>` links the answers to the CRM card.
 - Old `script.google.com/.../exec` links show a page with an "Open the questionnaire" button to this page. The Drive copy of the page is no longer served.
+
+## Questionnaire progress tracking
+- The questionnaire page (questionnaire/index.html) reports, for personal links only (`?pid=<CRM id>`), that the link was opened and how many required questions are answered (plus the chosen profession). The answers are never sent by this; they still travel only when the professional presses Send.
+- It calls the Supabase function `public.questionnaire_ping` with the publishable key. Data lands in `professionals.q_opens / q_opened_at / q_started_at / q_last_seen_at / q_profession / q_answered / q_total`, plus one-time history lines "Opened the questionnaire link" and "Started the questionnaire (…)".
+- Opens within 10 minutes count once. Progress is sent at most every 15 seconds and when the page is closed.
+- The footer of the questionnaire tells the professional this is tracked (English and Greek).
+- In the CRM: sidebar list "Questionnaire not finished", a purple tag on the row, and a progress box on the card.
